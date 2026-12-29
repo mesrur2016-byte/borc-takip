@@ -156,7 +156,7 @@ h2{font-size:22px;line-height:1.2}
 @media(max-width:560px){.ka{grid-template-columns:minmax(0,1fr) auto}.kaB{grid-column:1/-1}.kaB button{flex:1}}
 #kagit{position:absolute;left:0;top:0;visibility:hidden;background:#fff;color:#000;--dz:#fff;line-height:1.22;overflow:hidden;font-weight:500}
 #kagit .ic{padding:0}
-#kagit.fis{padding:3mm 5mm 4mm}#kagit.etiket{padding:1.2mm 2mm}
+#kagit.fis{width:80mm;font-size:12pt;padding:1mm 1mm 2mm}#kagit.fis .ic{max-width:66mm;margin:0 auto}#kagit.etiket{padding:1.2mm 2mm}
 #kagit .bas{display:flex;justify-content:space-between;gap:.6em;border-bottom:.3mm solid #000;padding-bottom:.15em;margin-bottom:.2em;white-space:nowrap}
 #kagit .bas>*{flex:none}#kagit .bas>:nth-child(2){flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
 #kagit .ad{font-weight:700;font-size:1.25em;overflow-wrap:anywhere}
@@ -165,7 +165,7 @@ h2{font-size:22px;line-height:1.2}
 #kagit .s{overflow-wrap:anywhere;margin-top:.12em}#kagit .s i{font-style:normal;font-weight:400}#kagit .s i::after{content:": "}#kagit .s span{font-weight:700}
 #kagit .de{flex:none;width:6.6em}#kagit .de svg{width:100%!important;height:auto!important}
 #kagit.fis .de{width:26mm}#kagit.fis .s{margin-top:.3em}
-@media print{html,body{background:#fff;margin:0;padding:0;overflow:visible}body>*:not(#kagit){display:none!important}#kagit{visibility:visible;position:static;max-height:calc(var(--boy) - .3mm)}}
+@media print{html,body{background:#fff;margin:0;padding:0;overflow:visible}body>*:not(#kagit){display:none!important}#kagit{visibility:visible;position:static;max-height:calc(var(--boy) - .3mm)}#kagit.fis{width:100%;max-width:80mm;max-height:none}}
 </style>
 <style id="sayfa"></style>
 </head>
@@ -304,14 +304,13 @@ async function kaydet(bas){if(mesgul)return;const h=(y,i)=>{$('fErr').textConten
   try{if(id)await yazK(id,o);else{id=yeniId();await degis(s=>({...s,veri:{...s.veri,[id]:{...o,no:Math.max(0,...Object.values(s.veri).map(x=>x.no||0))+1,tarih:bugun(),ts:Date.now(),d:0,sil:false}}}));planla(300);navigator.storage?.persist?.().catch(()=>{});sek=0}
     bosalt();tost(`No ${D.veri[id].no} kaydedildi`);if(bas)yazdir(D.veri[id]);$('fAd').focus()}catch(e){$('fErr').textContent=HATA[e?.code]||'Kaydedilemedi, tekrar dene.'}finally{mesgul=false}}
 
-// ---- kağıt: fiş rulosunda boy içeriğe göre, etikette yazı kağıda sığana kadar küçülür
+// ---- kağıt: fişte sayfa boyu verilmez (verilirse Edge onu yazıcının uzun kağıdında ortalar, üstü boş kalır), etikette yazı kağıda sığana kadar küçülür
 function yazdir(x){const a={...AY,...D.ay},E=a.tur==='etiket',k=$('kagit');k.className=a.tur;k.hidden=false;
   const s=(b,y)=>y?`<div class="s"><i>${b}</i><span>${esc(y)}</span></div>`:'';
   k.innerHTML=`<div class="ic"><div class="bas"><b>No ${esc(x.no||'deneme')}</b><span>${esc(a.dukkan)}</span><span>${tarihY(x.tarih)}</span></div><div class="ad">${esc(x.ad)}</div>${x.tel?`<div>${esc(x.tel)}</div>`:''}<div class="mo">${esc(x.model)}</div><div class="go"><div class="me">${s('Arıza',x.ariza)}${s('Fiyat',Number.isInteger(x.fiyat)?para(x.fiyat):'Söylenmedi')}${x.kilit==='desen'?s('Şifre','Desen'):x.kilit==='pin'?s('Şifre',x.sifre):x.kilit==='yok'?s('Şifre','Yok'):''}${x.kilit?s('SIM kilidi',x.sim||'Yok'):''}</div>${x.kilit==='desen'?`<div class="de">${desenSvg(x.sifre)}</div>`:''}</div></div>`;
-  const ic=k.firstChild,mm=96/25.4;let en=80,boy;
-  if(E){en=a.en;boy=a.boy;k.style.width=en+'mm';k.style.height=boy+'mm';let p=Math.min(15,boy/3);for(;p>5;p-=.25){k.style.fontSize=p+'pt';if(ic.scrollHeight<=k.clientHeight-2.4*mm&&ic.scrollWidth<=ic.clientWidth+1)break}}
-  else{k.style.cssText='width:80mm;height:auto;font-size:13pt';boy=Math.max(82,Math.ceil(k.offsetHeight/mm)+3)} // boy enden kısa olursa sayfa yan döner
-  $('sayfa').textContent=`@page{size:${en}mm ${boy}mm;margin:0}`;k.style.setProperty('--boy',boy+'mm');window.print()}
+  const ic=k.firstChild,mm=96/25.4;k.style.cssText='';let en=a.en,boy=a.boy;
+  if(E){k.style.width=en+'mm';k.style.height=boy+'mm';let p=Math.min(15,boy/3);for(;p>5;p-=.25){k.style.fontSize=p+'pt';if(ic.scrollHeight<=k.clientHeight-2.4*mm&&ic.scrollWidth<=ic.clientWidth+1)break}}
+  $('sayfa').textContent=E?`@page{size:${en}mm ${boy}mm;margin:0}`:'@page{margin:0}';k.style.setProperty('--boy',boy+'mm');window.print()}
 
 // ---- düğmeler
 $('form').addEventListener('submit',e=>{e.preventDefault();kaydet(true)});$('bKay').onclick=()=>kaydet(false);$('bVaz').onclick=bosalt;$('ara').oninput=ciz;$('fAd').oninput=$('fTel').oninput=gecCiz;
