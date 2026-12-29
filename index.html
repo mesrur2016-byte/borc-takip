@@ -274,7 +274,7 @@ window.Native={
    i.onsuccess=()=>{const e=i.result;if((e?.surum||0)!==surum){cakisma=true;x.abort();return}if(e)t.put(e,'eski');t.put({m,surum:surum+1},'defter')};
    x.oncomplete=c;x.onabort=x.onerror=()=>r(x.error)});surum++;kanal?.postMessage(1);navigator.storage?.persist?.().catch(()=>{});return true}
    catch{return false}},
- dosyaKaydet:(ad,m)=>{const tur=ad.endsWith('.csv')?'text/csv':'application/json',f=new File([m],ad,{type:tur});
+ dosyaKaydet:(ad,m)=>{const tur=ad.endsWith('.pdf')?'application/pdf':ad.endsWith('.csv')?'text/csv':'application/json',f=new File([m],ad,{type:tur});
    if((/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))&&navigator.canShare?.({files:[f]})){navigator.share({files:[f]}).then(()=>kayitSonuc(true),e=>kayitSonuc(e.name==='AbortError'?null:false));return true}
    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=ad;document.body.append(a);a.click();a.remove();setTimeout(()=>{URL.revokeObjectURL(a.href);kayitSonuc(true)},500);return true},
  kopyala:m=>pano.writeText(m)};
@@ -469,12 +469,35 @@ function cizKisi(){
   <div class="dev bal">${o.net!==null?para(Math.abs(o.net),'TRY'):PB.filter(p=>o.bak[p]).map(p=>`<span>${o.bak[p]<0?'−':''}${para(Math.abs(o.bak[p]),p)}</span>`).join('')}</div>
   ${o.net!==null&&o.bak.USD?`<p class="bil">${dokum(o)}</p>`:''}${k.not?`<p class="bil">${esc(k.not)}</p>`:''}
   ${ga?`<p class="gec">${ga} gecikti, ${fark(o.gecen[0].vade)} gün oldu</p>`:''}
-  <div class="hap">${alacak?'<button type="button" data-mes data-k="mes">Hatırlat</button>':''}${k.tel?`<a class="btn" style="font-size:15px;font-weight:500;border-radius:22px;padding:8px 14px;min-height:44px" href="tel:${esc(no?'+'+no:k.tel.replace(/[^\d+]/g,''))}">Ara: ${esc(k.tel)}</a>`:''}${o.net===null?'<button type="button" data-kur data-k="kur">Kuru gir, TL göster</button>':''}</div></div>
+  <div class="hap">${alacak?'<button type="button" data-mes data-k="mes">Hatırlat</button>':''}${o.H.length?'<button type="button" data-pdf data-k="pdf">Hesap özeti PDF</button>':''}${k.tel?`<a class="btn" style="font-size:15px;font-weight:500;border-radius:22px;padding:8px 14px;min-height:44px" href="tel:${esc(no?'+'+no:k.tel.replace(/[^\d+]/g,''))}">Ara: ${esc(k.tel)}</a>`:''}${o.net===null?'<button type="button" data-kur data-k="kur">Kuru gir, TL göster</button>':''}</div></div>
   <div class="hareket">${o.H.length?`<h3>Hareketler</h3><div class="rows">${o.H.slice().reverse().map(x=>{const od=x.tip==='tahsilat'||x.tip==='odeme',v=acikV.get(x.id);
     return`<button type="button" class="row x" data-k="x-${esc(x.id)}" data-h="${esc(x.id)}" title="Düzenle"><span><b>${esc(isAd(x)||AD[x.tip])}</b><small>${x.tarih===bugun()?'Bugün':x.tarih.slice(0,4)===bugun().slice(0,4)?kisa(x.tarih):uzun(x.tarih)}${od&&isAd(x)?', ödeme':''}${x.ozgun?', '+para(x.tutar,x.pb)+' karşılığı':''}</small>${v?vadeY(v):''}</span><span class="a${od?' green':''}">${od?'−':''}${x.ozgun?para(x.ozgun.tutar,'TRY'):para(x.tutar,x.pb)}</span></button>`}).join('')}</div>`:'<p class="empty">İlk borcu <b>'+TUS[a]+'</b> düğmesiyle ekle.</p>'}</div>
   <div class="alt"><button type="button" class="iki" data-har="${b}" data-k="h2">${TUS[b]}</button><button type="button" class="main" data-har="${a}" data-k="h1">${TUS[a]}</button></div>`;
 }
 
+// müşteriye verilecek hesap özeti: sayfa resim olarak çizilir (Türkçe harfler her cihazda aynı), PDF yalnız ASCII'dir
+function a85(b){let s='';for(let i=0;i<b.length;i+=4){const n=Math.min(4,b.length-i);let v=0,t='';for(let j=0;j<4;j++)v=v*256+(b[i+j]||0);if(n===4&&!v){s+='z';continue}for(let j=0;j<5;j++){t=String.fromCharCode(33+v%85)+t;v=Math.floor(v/85)}s+=t.slice(0,n+1)}return s+'~>'}
+async function pdfYap(k){const o=hesap(k),y=k.tur==='toptanci'?-1:1,W=1240,Y=1754,c=document.createElement('canvas'),g=c.getContext('2d'),F='px Archivo,Arial,sans-serif',M='#1c3194',G='#5b6385';
+  c.width=1736;c.height=2456;try{await document.fonts.load('600 20'+F,'Ağ₺')}catch{}
+  const yz=(t,x,yy,b=22,w=400,r='#12183a',sag=0)=>{g.font=w+' '+b+F;g.fillStyle=r;g.textAlign=sag?'right':'left';g.fillText(t,x,yy)},cz=(yy,r='#dfe3f1')=>{g.fillStyle=r;g.fillRect(80,yy,1080,2)};
+  const bol=(t,en,f)=>{g.font=f+F;const R=[''],s=a=>g.measureText(a).width<=en;for(const w of t.split(/\s+/)){const e=R[R.length-1],a=e?e+' '+w:w;if(s(a)){R[R.length-1]=a;continue}if(e)R.push('');let p='';for(const h of w){if(!s(p+h)){R[R.length-1]=p;R.push('');p=''}p+=h}R[R.length-1]=p}return R};
+  const ad=bol(k.ad,1080,'700 40'),bas=250+ad.length*48,L=o.H.map(x=>({a:bol((isAd(x)||(IS[x.tip]*y>0?'Borç':'Ödeme'))+(x.ozgun?` (${para(x.ozgun.tutar,'TRY')} ödendi, 1 $ = ${kurY(x.ozgun.kur)} ₺)`:''),385,'500 22'),x,b:IS[x.tip]*y>0}));
+  const T=PB.filter(p=>L.some(l=>l.x.pb===p)),top=(p,b)=>L.filter(l=>l.x.pb===p&&l.b===b).reduce((t,l)=>t+l.x.tutar,0),tlY=T.includes('USD')&&o.bak.USD&&kur();
+  const S=[[]];let yy=bas+60;for(const l of L){const h=l.a.length*30+22;if(yy+h>Y-120){S.push([]);yy=170}S[S.length-1].push(l);yy+=h}if(yy+60+T.length*120+(tlY?60:0)>Y-120)S.push([]);
+  const N=[];S.forEach((R,i)=>{g.setTransform(1.4,0,0,1.4,0,0);g.fillStyle='#fff';g.fillRect(0,0,W,Y+1);let q=110;
+    if(!i){g.fillStyle=M;g.fillRect(0,0,W,120);yz(ayar.dukkan||'Hesap özeti',80,76,36,700,'#fff');if(ayar.dukkan)yz('Hesap özeti',1160,74,26,500,'#fff',1);
+      ad.forEach((a,j)=>yz(a,80,200+j*48,40,700));yz(uzun(bugun())+' tarihli hesap özeti',80,195+ad.length*48,22,400,G);q=bas}
+    if(R.length){for(const[t,x,s]of[['Tarih',80],['Açıklama',235],['Borç',820,1],['Ödeme',990,1],['Bakiye',1160,1]])yz(t,x,q+20,20,600,G,s);cz(q+38,M);q+=60}
+    for(const{a,x,b}of R){yz(x.tarih.split('-').reverse().join('.'),80,q+22);a.forEach((t,j)=>yz(t,235,q+22+j*30,22,500));yz(para(x.tutar,x.pb),b?820:990,q+22,22,600,b?'#12183a':'#13795b',1);yz(para(y*x.kalan,x.pb),1160,q+22,22,400,G,1);q+=a.length*30+22;cz(q-12)}
+    if(i===S.length-1){q+=30;for(const p of T){const b=y*o.bak[p];yz(`Toplam borç ${para(top(p,true),p)}, toplam ödeme ${para(top(p,false),p)}`,1160,q+20,22,400,G,1);yz((b<0?'Fazla ödeme: ':y>0?'Kalan borç: ':'Kalan borcumuz: ')+para(Math.abs(b),p),1160,q+70,36,700,M,1);q+=120}
+      if(tlY)yz(`Hepsi TL olarak: ${para(y*o.net,'TRY')} (1 $ = ${kurY(kur())} ₺)`,1160,q+10,24,500,'#12183a',1)}
+    yz(`Sayfa ${i+1} / ${S.length}`,1160,Y-50,18,400,G,1);N.push(Uint8Array.from(atob(c.toDataURL('image/jpeg',.85).split(',')[1]),h=>h.charCodeAt(0)))});
+  let d='%PDF-1.4\n';const X=[],ob=t=>{X.push(d.length);d+=`${X.length} 0 obj\n${t}\nendobj\n`},ak=(s,t)=>`<<${s}/Length ${t.length}>>stream\n${t}\nendstream`;
+  ob('<</Type/Catalog/Pages 2 0 R>>');ob(`<</Type/Pages/Count ${N.length}/Kids[${N.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`);
+  N.forEach((b,i)=>{const n=3+i*3;ob(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents ${n+1} 0 R/Resources<</XObject<</I ${n+2} 0 R>>>>>>`);ob(ak('','q 595 0 0 842 0 0 cm /I Do Q'));ob(ak('/Type/XObject/Subtype/Image/Width 1736/Height 2456/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter[/ASCII85Decode/DCTDecode]',a85(b)))});
+  const s=d.length;return d+`xref\n0 ${X.length+1}\n0000000000 65535 f \n${X.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${X.length+1}/Root 1 0 R>>\nstartxref\n${s}\n%%EOF\n`}
+async function pdfVer(b){const k=bul(secili);if(!k)return;b.disabled=true;const t=new Date(),n=`Hesap-${k.ad.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')}-${bugun()}-${String(t.getHours()).padStart(2,'0')}${String(t.getMinutes()).padStart(2,'0')}.pdf`;
+  try{if(!indir)throw 0;await indir.save({filename:n,data:await pdfYap(k)});tost('PDF hazır: '+n)}catch(e){if(e?.code!=='declined')tost('PDF kaydedilemedi. Tekrar dene.')}finally{b.disabled=false}}
 const errEl=d=>$(d).querySelector('.err');
 function ac(d){const e=errEl(d);if(e)e.textContent='';if(!$(d).open)$(d).showModal()}
 const kapat=d=>{$(d).close()};
@@ -607,6 +630,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   else if(D.har)acHar(secili,D.har);
   else if(D.h)acHar(secili,null,D.h);
   else if('mes'in D)acMes(secili);
+  else if('pdf'in D)pdfVer(b);
   else if('duz'in D)acKisi(secili);
   else if('sil'in D){if($('dKisi').open)kapat('dKisi');const k=bul(secili),n=hesap(k).H.length;ctx={d:'dSil',kid:secili};$('sMetin').textContent=`${k.ad} ve ${n} işlemi defterden silinecek. Silince kısa süre "Geri al" düğmesi görünür.`;ac('dSil')}
   else if('kur'in D)acKur();
