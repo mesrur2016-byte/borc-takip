@@ -129,7 +129,7 @@ textarea{resize:vertical;min-height:130px}
 .kay button{flex:none;border-radius:22px;min-height:44px;padding:8px 16px;font-weight:500;font-size:15px}.kay [aria-pressed=true]{background:#fff;color:#1c3194;font-weight:600}
 main.liste{padding-top:10px}.ozet{display:flex;justify-content:space-between;align-items:center;min-height:44px;color:var(--soft);font-size:15px;font-weight:500}.ozet button{font-size:15px;padding-inline:8px;margin-right:-8px}
 @media(min-width:860px){main.liste .alt{position:sticky;bottom:0;background:var(--bg);padding-block:14px;max-width:440px;margin-left:auto}}
-.tu{font-weight:500;color:var(--act)}.on{max-height:240px;overflow:auto;background:var(--alan);border-radius:12px;padding:6px 14px;font-size:15px}.on>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0}.on b{white-space:nowrap}#hList .on{margin-top:10px;padding:0 14px;max-height:290px}#hList .on b{white-space:normal}body.kilit #borclar,body.kilit #fiyatlar,body.kilit #toast,body.kilit dialog:not(#dKilit){display:none}.kar{display:grid;grid-template-columns:1fr 96px;gap:8px 12px;align-items:center;margin-top:10px}.kar label{margin:0}.kar input{text-align:right}.on span{overflow-wrap:anywhere}
+.tu{font-weight:500;color:var(--act)}.on{max-height:240px;overflow:auto;background:var(--alan);border-radius:12px;padding:6px 14px;font-size:15px}.on>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0}.on b{white-space:nowrap}#hList .on{margin-top:10px;padding:0 14px;max-height:290px}#hList .on b{white-space:normal}body.kilit #borclar,body.kilit #fiyatlar,body.kilit #eksikler,body.kilit #toast,body.kilit dialog:not(#dKilit){display:none}#eksikler header .wrap{padding-bottom:18px}.xB{font-size:28px;font-weight:700;margin-top:16px}#xForm{display:grid;grid-template-columns:minmax(0,1fr) 76px auto;gap:8px}.ek{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.ek>button{flex:none}.ek .ekA{flex:1;min-width:0;display:block;text-align:start;background:none;color:var(--ink);font-weight:400;padding:6px 0}.ek b{display:block;font-size:17px;overflow-wrap:anywhere}.ek small{display:block;font-size:15px;color:var(--soft)}@media(max-width:480px){.mavi .sek button{padding:6px 11px}}@media(max-width:350px){.mavi .sek button{padding:6px 7px;font-size:15px}}.kar{display:grid;grid-template-columns:1fr 96px;gap:8px 12px;align-items:center;margin-top:10px}.kar label{margin:0}.kar input{text-align:right}.on span{overflow-wrap:anywhere}
 .adim{padding-left:22px;margin:16px 0 0;font-size:16px;line-height:1.5}.adim li{margin-bottom:10px}.adim a{color:var(--act);font-weight:600}
 </style>
 </head>
@@ -143,9 +143,9 @@ main.liste{padding-top:10px}.ozet{display:flex;justify-content:space-between;ali
 <div id="durum" role="status" hidden><div class="wrap" id="durumY"></div></div>
 <div id="borclar">
 <header class="mavi" id="ust"><div class="wrap">
- <h1 class="gizli">Borç takip</h1><div class="top"><div class="sek" role="group" aria-label="Bölüm"><button type="button" data-sek="borc">Borçlar</button><button type="button" data-sek="fiyat">Fiyatlar</button></div><button id="bAyar" type="button" class="ikon" aria-label="Ayarlar ve yedek" title="Ayarlar ve yedek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></div>
+ <h1 class="gizli">Borç takip</h1><div class="top"><div class="sek" role="group" aria-label="Bölüm"><button type="button" data-sek="borc">Borçlar</button><button type="button" data-sek="fiyat">Fiyatlar</button><button type="button" data-sek="eksik">Eksikler</button></div><button id="bAyar" type="button" class="ikon" aria-label="Ayarlar ve yedek" title="Ayarlar ve yedek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></div>
  <div><p class="ust" id="tUst">Toplam alacağım</p><p class="dev" id="tAlacak">–</p></div>
- <div class="hap"><button type="button" id="pGecen" data-f="gecen" data-k="f-gecen" hidden>Geciken <b id="tGecen"></b></button><button type="button" id="pBorc" data-f="borc" data-k="f-borc" hidden>Borcum <b id="tBorc"></b></button><button id="bKur" type="button" data-k="bkur" hidden></button><button type="button" id="ozS" data-ozels hidden>Gizli PIN'i değiştir</button><button type="button" id="ozX" data-ozelk hidden>Özel bölümü kapat</button></div>
+ <div class="hap"><button type="button" id="pGecen" data-f="gecen" data-k="f-gecen" hidden>Geciken <b id="tGecen"></b></button><button type="button" id="pBorc" data-f="borc" data-k="f-borc" hidden>Borcum <b id="tBorc"></b></button><button id="bKur" type="button" data-k="bkur" hidden></button><button type="button" id="ozS" data-ozels hidden>Gizli şifreyi değiştir</button><button type="button" id="ozX" data-ozelk hidden>Özel bölümü kapat</button></div>
 </div></header>
 <main class="wrap" id="ana">
  <section id="liste" aria-label="Kişiler">
@@ -158,7 +158,7 @@ main.liste{padding-top:10px}.ozet{display:flex;justify-content:space-between;ali
 </div>
 <div id="fiyatlar" hidden>
 <header class="mavi ara"><div class="wrap">
- <div class="top"><div class="sek" role="group" aria-label="Bölüm"><button type="button" data-sek="borc">Borçlar</button><button type="button" data-sek="fiyat">Fiyatlar</button></div><button data-ayar type="button" class="ikon" aria-label="Ayarlar ve yedek" title="Ayarlar ve yedek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></div>
+ <div class="top"><div class="sek" role="group" aria-label="Bölüm"><button type="button" data-sek="borc">Borçlar</button><button type="button" data-sek="fiyat">Fiyatlar</button><button type="button" data-sek="eksik">Eksikler</button></div><button data-ayar type="button" class="ikon" aria-label="Ayarlar ve yedek" title="Ayarlar ve yedek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></div>
  <input id="fAra" type="search" placeholder="Ara: iPhone 11 ekran" aria-label="Model, parça veya toptancı ara" autocomplete="off" enterkeyhint="search">
  <div class="kay" id="fTurler"></div>
 </div></header>
@@ -167,6 +167,23 @@ main.liste{padding-top:10px}.ozet{display:flex;justify-content:space-between;ali
  <div class="alt" id="fAlt"><button id="fToplu" class="iki" type="button">Toplu ekle</button><button id="fYeni" class="main" type="button">Parça ekle</button></div>
 </main>
 </div>
+
+<div id="eksikler" hidden>
+<header class="mavi"><div class="wrap">
+ <div class="top"><div class="sek" role="group" aria-label="Bölüm"><button type="button" data-sek="borc">Borçlar</button><button type="button" data-sek="fiyat">Fiyatlar</button><button type="button" data-sek="eksik">Eksikler</button></div><button data-ayar type="button" class="ikon" aria-label="Ayarlar ve yedek" title="Ayarlar ve yedek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></div>
+ <p class="xB" id="xSay"></p><p class="ust" id="xSon" style="margin-top:4px"></p>
+</div></header>
+<main class="wrap liste"><form id="xForm" novalidate><input id="xAd" maxlength="120" autocomplete="off" placeholder="iPhone 11 ekran" aria-label="Eksik parça"><input id="xAdet" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Adet" aria-label="Adet"><button class="main" id="xEkle">Ekle</button></form><p class="err" id="xErr" role="alert"></p>
+ <div id="xList"></div><div class="alt" id="xAlt" hidden><button type="button" class="main" id="xHat">WhatsApp'ta hatırlat</button></div></main>
+</div>
+<dialog id="dEks" aria-labelledby="yB"><form id="fEks" novalidate><h2 id="yB">Eksik parça</h2>
+ <label for="yAd">Parça</label><input id="yAd" maxlength="120" autocomplete="off"><label for="yAdet">Adet</label><input id="yAdet" inputmode="numeric" maxlength="3" autocomplete="off">
+ <label for="yNot">Not (mesaja yazılmaz)</label><input id="yNot" maxlength="200" autocomplete="off" placeholder="Kimin için, hangi cihaz">
+ <p class="err" role="alert"></p><div class="foot"><button type="button" class="danger" id="ySil">Sil</button><button type="button" data-kapat>Vazgeç</button><button class="main" id="yKaydet">Kaydet</button></div></form></dialog>
+<dialog id="dHat" aria-labelledby="wB"><h2 id="wB">Parçacıya hatırlat</h2><div class="mini" id="wKim"></div>
+ <label for="wTel">Parçacının telefonu</label><input id="wTel" type="tel" inputmode="tel" maxlength="24" autocomplete="off" placeholder="05xx xxx xx xx">
+ <label for="wMetin">Mesaj</label><textarea id="wMetin" maxlength="4000" style="min-height:190px"></textarea><p class="hint" id="wBilgi"></p>
+ <div class="foot"><button type="button" id="wKopya">Kopyala</button><a class="btn main" id="wAc" target="_blank" rel="noopener" href="https://wa.me/">WhatsApp'ta aç</a></div><button type="button" class="quiet" data-kapat style="width:100%;margin-top:8px">Kapat</button></dialog>
 
 <dialog id="dKisi" aria-labelledby="kBaslik"><form id="fKisi" novalidate>
  <h2 id="kBaslik">Yeni kişi</h2>
@@ -237,7 +254,7 @@ iPhone 11 650 TL"></textarea>
 </dialog>
 
 <dialog id="dOzel" aria-labelledby="ozB"><form id="fOzel" novalidate><h2 id="ozB">PIN</h2><p class="kim" id="ozH"></p>
- <input id="oz1" type="password" inputmode="numeric" maxlength="12" autocomplete="off" aria-label="PIN" placeholder="PIN" style="margin-top:16px"><input id="oz2" type="password" inputmode="numeric" maxlength="12" autocomplete="off" aria-label="PIN tekrar" placeholder="PIN'i tekrar yaz" style="margin-top:10px">
+ <input id="oz1" type="password" inputmode="numeric" maxlength="30" autocomplete="off" autocapitalize="off" aria-label="Yeni" placeholder="PIN" style="margin-top:16px"><input id="oz2" type="password" inputmode="numeric" maxlength="30" autocomplete="off" autocapitalize="off" aria-label="Yeni, tekrar" placeholder="PIN'i tekrar yaz" style="margin-top:10px">
  <p class="err" role="alert"></p><div class="foot"><button type="button" data-kapat>Vazgeç</button><button class="main" id="ozK">Kaydet</button></div></form></dialog>
 <dialog id="dKilit" aria-labelledby="kiB"><form id="fKilit" novalidate><h2 id="kiB">Borç takip</h2><input id="kPin" type="password" inputmode="numeric" maxlength="12" autocomplete="off" aria-label="PIN" placeholder="PIN" style="margin-top:16px"><p class="err" role="alert"></p><div class="foot"><button class="main">Aç</button></div></form></dialog>
 
@@ -431,7 +448,7 @@ const bakHtml=o=>o.net!==null?para(Math.abs(o.net),'TRY')+(o.net<0?'<small>borcu
 const harf=ad=>{const w=String(ad).trim().split(/\s+/).map(x=>[...x][0]);return(w[0]+(w.length>1?w[w.length-1]:'')).toLocaleUpperCase('tr')};
 const vadeY=v=>{const g=fark(v);return g>0?`<small class="red">${g} gün gecikti</small>`:`<small>${g===0?'Bugün ödenecek':g===-1?'Yarın ödenecek':kisa(v)+' ödenecek'}</small>`};
 let kapaliAcik=false,fiyat=null;
-function sekme(a){const f=a==='fiyat';$('borclar').hidden=f;$('fiyatlar').hidden=!f;for(const b of document.querySelectorAll('[data-sek]'))b.setAttribute('aria-pressed',(b.dataset.sek==='fiyat')===f);try{localStorage.setItem('sekme',f?'fiyat':'borc')}catch{}if(f)fiyat.ciz()}
+function sekme(a){if(!['fiyat','eksik'].includes(a))a='borc';$('borclar').hidden=a!=='borc';$('fiyatlar').hidden=a!=='fiyat';$('eksikler').hidden=a!=='eksik';for(const b of document.querySelectorAll('[data-sek]'))b.setAttribute('aria-pressed',b.dataset.sek===a);try{localStorage.setItem('sekme',a)}catch{}if(a==='fiyat')fiyat.ciz();if(a==='eksik')eksCiz()}
 
 function ciz(){
   if(!hazir)return;
@@ -573,19 +590,21 @@ async function kaydet(d,dugme,is,sonra){const b=$(dugme);if(b.disabled)return;b.
   try{await yaz(is);kapat(d);sonra?.()}catch(e){errEl(d).textContent=hataY(e)}finally{clearTimeout(z);b.disabled=false}}
 
 // ---- giriş PIN'i ve özel bölüm: gizli kişiler listede, aramada, toplamda ve Excel'de görünmez;
-// Fiyatlar aramasına gizli PIN yazılınca açılır. PIN ekranı gizler, dosyayı şifrelemez.
+// Fiyatlar aramasına gizli şifre yazılınca açılır. PIN ve şifre ekranı gizler, dosyayı şifrelemez.
 let ozel=false,sonIs=Date.now(),gizT=0,yanlis=0,bekZ=0,acildi=false;
 const gor=()=>kisiler.filter(k=>!!k.gizli===ozel);
 const ozet=(s,t)=>{let a=0xdeadbeef,b=0x41c6ce57;const m=t+s;for(let n=0;n<5000;n++)for(let i=0;i<m.length;i++){const c=m.charCodeAt(i)+n;a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);a^=b>>>15;b^=a>>>13}return t+':'+(a>>>0).toString(36)+(b>>>0).toString(36)};
-const pinMi=(s,a)=>/^\d{4,12}$/.test(s)&&typeof ayar[a]==='string'&&ozet(s,ayar[a].split(':')[0])===ayar[a];
-function acPin(a){if(!ayarHazir)return;if($('dAyar').open)kapat('dAyar');ctx={d:'dOzel',a};$('ozB').textContent=a==='girisS'?'Giriş PIN\'i belirle':'Gizli bölüm PIN\'i belirle';$('ozH').textContent=(a==='girisS'?'Uygulama her açılışta bunu sorar.':'Fiyatlar aramasına bunu yazınca gizli bölüm açılır.')+' En az 4 rakam. Unutma, uygulama PIN\'i geri gösteremez.';$('oz1').value=$('oz2').value='';ac('dOzel');$('oz1').focus()}
+// gizli şifre harfli olabilir: büyük/küçük harf, İ/I ve boşluk farkı sayılmaz
+const pinDuz=(s,a)=>a==='ozelS'?sade(s).replace(/\s/g,''):s,pinOk=(s,a)=>a==='ozelS'?s.length>3&&s.length<31:/^\d{4,12}$/.test(s);
+const pinMi=(h,a,s=pinDuz(h,a))=>pinOk(s,a)&&typeof ayar[a]==='string'&&ozet(s,ayar[a].split(':')[0])===ayar[a];
+function acPin(a){if(!ayarHazir)return;if($('dAyar').open)kapat('dAyar');ctx={d:'dOzel',a};$('ozB').textContent=a==='girisS'?'Giriş PIN\'i belirle':'Gizli şifre belirle';$('ozH').textContent=(a==='girisS'?'Uygulama her açılışta bunu sorar. En az 4 rakam.':'Fiyatlar aramasına bunu yazınca gizli bölüm açılır. En az 4 harf veya rakam.')+' Unutma, uygulama bunu geri gösteremez.';for(const i of['oz1','oz2']){$(i).inputMode=a==='girisS'?'numeric':'text';$(i).placeholder=(a==='girisS'?'PIN':'Şifre')+(i==='oz1'?'':', tekrar')}$('oz1').value=$('oz2').value='';ac('dOzel');$('oz1').focus()}
 function ozelGec(a){ozel=a;secili=null;filtre='hepsi';$('ara').value='';if(!a){for(const d of document.querySelectorAll('dialog[open]:not(#dKilit)'))d.close();$('toast').hidden=true;geri=null}ciz()}
-$('fOzel').addEventListener('submit',ev=>{ev.preventDefault();const E=errEl('dOzel'),s=$('oz1').value,a=ctx.a;
-  if(!/^\d{4,12}$/.test(s)){E.textContent='En az 4 rakam yaz.';$('oz1').focus();return}if(s!==$('oz2').value){E.textContent='İki PIN aynı değil.';$('oz2').focus();return}
-  if(pinMi(s,a==='girisS'?'ozelS':'girisS')){E.textContent='Bu PIN kullanılıyor, başka bir PIN yaz.';return}
-  kaydet('dOzel','ozK',()=>ayarYaz({[a]:ozet(s,yeniId())}),()=>{if(a==='ozelS'&&!ozel){sekme('borc');ozelGec(true)}tost('PIN kaydedildi')})});
+$('fOzel').addEventListener('submit',ev=>{ev.preventDefault();const E=errEl('dOzel'),a=ctx.a,s=pinDuz($('oz1').value,a);
+  if(!pinOk(s,a)){E.textContent=a==='girisS'?'En az 4 rakam yaz.':'En az 4 harf veya rakam yaz.';$('oz1').focus();return}if(s!==pinDuz($('oz2').value,a)){E.textContent='İkisi aynı değil.';$('oz2').focus();return}
+  if(pinMi(s,a==='girisS'?'ozelS':'girisS')){E.textContent='Bu zaten kullanılıyor, başka bir şey yaz.';return}
+  kaydet('dOzel','ozK',()=>ayarYaz({[a]:ozet(s,yeniId())}),()=>{if(a==='ozelS'&&!ozel){sekme('borc');ozelGec(true)}tost(a==='girisS'?'PIN kaydedildi':'Gizli şifre kaydedildi')})});
 // Fiyatlar aramasından çağrılır; true dönerse arama yapılmaz
-function gizliAra(s){s=s.trim();const ilk=!ayar.ozelS&&sade(s)==='gizli pin';if(!ilk&&!pinMi(s,'ozelS'))return false;$('fAra').value='';$('fAra').blur();if(ilk)acPin('ozelS');else{sekme('borc');ozelGec(true);scrollTo(0,0)}return true}
+function gizliAra(s){s=s.trim();const ilk=!ayar.ozelS&&['gizli pin','gizli sifre'].includes(sade(s));if(!ilk&&!pinMi(s,'ozelS'))return false;$('fAra').value='';$('fAra').blur();if(ilk)acPin('ozelS');else{sekme('borc');ozelGec(true);scrollTo(0,0)}return true}
 function kilitle(){if(!ayar.girisS)return;if(ozel)ozelGec(false);document.body.classList.add('kilit');$('kPin').value='';ac('dKilit');$('kPin').focus()}
 function kilitAc(){yanlis=0;document.body.classList.remove('kilit');kapat('dKilit')}
 $('dKilit').addEventListener('cancel',e=>e.preventDefault());$('dKilit').addEventListener('close',()=>{if(document.body.classList.contains('kilit'))ac('dKilit')});
@@ -597,6 +616,36 @@ async function gizle(id,g){const k=bul(id);if(!k)return;const y=async v=>{await 
 for(const a of['pointerdown','keydown'])addEventListener(a,()=>{sonIs=Date.now()},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)gizT=Date.now();else if(Date.now()-gizT>12e4){if(ozel)ozelGec(false);kilitle()}});
 setInterval(()=>{if(ozel&&Date.now()-sonIs>3e5)ozelGec(false)},15e3);
+// ---- eksik parçalar: parçacıdan istenecekler; mesajı kullanıcı görüp kendisi gönderir
+let eks={},eksVar=false,eksHazir=false,yukleE=null;
+const eksL=g=>Object.entries(eks.m||{}).map(([id,x])=>({id,...x})).filter(x=>!x.sil&&typeof x.ad==='string'&&!!x.geldi===g).sort((a,b)=>g?(b.gts||0)-(a.gts||0):(a.ts||0)-(b.ts||0));
+// kaydet() zaten sıraya alır, orada eksDb kullanılır; iç içe sıra kendini bekler
+const eksDb=async v=>{if(!eksHazir)throw{code:'bekle'};const d=db.doc('eksik/liste');if(eksVar)await d.update(v);else{await d.set({m:{},...v});eksVar=true}},eksYaz=v=>yaz(()=>eksDb(v));
+const eksOku=j=>{const o={};for(const[i,x]of Object.entries(j||{})){if(!/^[\w-]{4,60}$/.test(i)||typeof x?.ad!=='string'||!x.ad.trim())throw 0;if(x.sil)continue;o[i]={ad:x.ad.slice(0,120),adet:Number.isInteger(x.adet)&&x.adet>0?Math.min(x.adet,999):1,not:String(x.not||'').slice(0,200),tarih:tarihOk(x.tarih)?x.tarih:bugun(),ts:Number(x.ts)||0,geldi:tarihOk(x.geldi)?x.geldi:null,gts:Number(x.gts)||0,sil:false}}return Object.keys(o).length?o:null};
+const adetOku=s=>{s=s.trim();return!s?1:/^\d{1,3}$/.test(s)&&+s>0?+s:0};
+const kacGun=t=>{const g=tarihOk(t)?fark(t):0;return g<=0?'bugün':g===1?'dün':g+' gün önce'};
+function eksCiz(){if(!eksHazir||$('eksikler').hidden)return;const A=eksL(false),G=eksL(true);
+  $('xSay').textContent=A.length?A.length+' parça bekleniyor':'Eksik parça yok';$('xSon').textContent=A.length&&tarihOk(eks.son)?'Son hatırlatma: '+kacGun(eks.son):'';$('xAlt').hidden=!A.length;
+  const s=x=>`<div class="ek"><button type="button" class="ekA" data-xduz="${esc(x.id)}" title="Düzenle"><b>${esc(x.ad)}</b><small>${[x.adet>1?x.adet+' adet':'',x.not,x.geldi?'geldi: '+kacGun(x.geldi):'yazıldı: '+kacGun(x.tarih)].filter(Boolean).map(esc).join(' · ')}</small></button><button type="button" data-xgel="${esc(x.id)}">${x.geldi?'Geri al':'Geldi'}</button></div>`;
+  const acik=$('xGel')?.open;$('xList').innerHTML=(A.map(s).join('')||'<p class="empty">Eksik parçayı yukarıya yaz, Ekle düğmesine bas.</p>')+(G.length?`<details id="xGel"${acik?' open':''}><summary>Gelenler (${G.length})</summary>${G.slice(0,50).map(s).join('')}</details>`:'')}
+$('xForm').addEventListener('submit',async ev=>{ev.preventDefault();const E=$('xErr'),ad=$('xAd').value.trim().replace(/\s+/g,' '),adet=adetOku($('xAdet').value),b=$('xEkle');E.textContent='';if(!ad){E.textContent='Parçayı yaz. Örnek: iPhone 11 ekran';$('xAd').focus();return}if(!adet){E.textContent='Adet anlaşılmadı.';$('xAdet').focus();return}
+  if(b.disabled)return;b.disabled=true;try{await eksYaz({m:{[yeniId()]:{ad,adet,not:'',tarih:bugun(),ts:Date.now(),geldi:null,gts:0,sil:false}}});$('xAd').value=$('xAdet').value='';eksCiz();$('xAd').focus()}catch(e){E.textContent=hataY(e)}finally{b.disabled=false}});
+async function eksGel(id){const x=eks.m?.[id];if(!x)return;const y=g=>eksYaz({m:{[id]:{geldi:g,gts:g?Date.now():0}}}),e=x.geldi||null;try{await y(e?null:bugun());tost(x.ad+(e?' yeniden bekleniyor':' geldi'),()=>y(e))}catch(h){tost(hataY(h))}}
+function acEks(id){const x=eks.m?.[id];if(!x)return;ctx={d:'dEks',id};$('yAd').value=x.ad;$('yAdet').value=x.adet||1;$('yNot').value=x.not||'';ac('dEks')}
+$('fEks').addEventListener('submit',ev=>{ev.preventDefault();const E=errEl('dEks'),ad=$('yAd').value.trim().replace(/\s+/g,' '),adet=adetOku($('yAdet').value),{id}=ctx;if(!ad){E.textContent='Parçayı yaz.';$('yAd').focus();return}if(!adet){E.textContent='Adet anlaşılmadı.';$('yAdet').focus();return}
+  kaydet('dEks','yKaydet',()=>eksDb({m:{[id]:{ad,adet,not:$('yNot').value.trim()}}}),()=>tost('Kaydedildi'))});
+$('ySil').onclick=()=>{const{id}=ctx,x=eks.m[id];kaydet('dEks','ySil',()=>eksDb({m:{[id]:{sil:true}}}),()=>tost(x.ad+' silindi',()=>eksYaz({m:{[id]:{sil:false}}})))};
+// önizleme: parçacı seçilir veya telefonu yazılır, boşsa kişi WhatsApp içinden seçilir
+function acHat(){const A=eksL(false);if(!A.length)return;ctx={d:'dHat'};$('wTel').value=eks.tel||'';
+  $('wMetin').value=`Merhaba${ayar.dukkan?', ben '+ayar.dukkan:''}. Şu parçalar lazım:\n${A.map(x=>`- ${x.ad}${x.adet>1?`, ${x.adet} adet`:''}`).join('\n')}\nHazır olunca haber verir misin? Teşekkürler.`;hatCiz();ac('dHat')}
+function hatCiz(){const no=waNo($('wTel').value),K=gor().filter(k=>k.tur==='toptanci'&&waNo(k.tel));
+  $('wKim').innerHTML=K.map(k=>`<button type="button" data-wtel="${esc(k.tel)}" aria-pressed="${waNo(k.tel)===no}">${esc(k.ad)}</button>`).join('');$('wAc').href='https://wa.me/'+no+'?text='+encodeURIComponent($('wMetin').value);
+  $('wBilgi').textContent=no?'WhatsApp mesajı yazılı açar, göndermeye sen basarsın.':$('wTel').value.trim()?'Telefon anlaşılmadı. Örnek: 05xx xxx xx xx':'Telefon yazmazsan kişiyi WhatsApp içinden seçersin.'}
+$('wTel').oninput=$('wMetin').oninput=hatCiz;
+$('wAc').addEventListener('click',()=>{eksYaz({son:bugun(),tel:waNo($('wTel').value)?$('wTel').value.trim():eks.tel||''}).catch(()=>{});kapat('dHat')});
+$('wKopya').onclick=async()=>{try{await navigator.clipboard.writeText($('wMetin').value);tost('Mesaj kopyalandı');kapat('dHat')}catch{$('wMetin').select()}};
+$('xHat').onclick=acHat;
+document.addEventListener('click',ev=>{const D=ev.target.closest('button')?.dataset;if(!D)return;if(D.xgel)eksGel(D.xgel);else if(D.xduz)acEks(D.xduz);else if(D.wtel){$('wTel').value=D.wtel;hatCiz()}});
 $('fKisi').addEventListener('submit',ev=>{ev.preventDefault();const ad=$('kAd').value.trim();if(!ad){errEl('dKisi').textContent='Ad yazman gerekiyor.';$('kAd').focus();return}
   const{id,var:eski}=ctx,v={ad,tel:$('kTel').value.trim(),not:$('kNot').value.trim(),tur:$('kTop').checked?'toptanci':'musteri'},giz=ozel?{gizli:true}:{};
   kaydet('dKisi','kKaydet',()=>eski?kDoc(id).update(v):kDoc(id).set({...v,...giz,ts:Date.now(),h:{}}),()=>{
@@ -626,13 +675,13 @@ function csv(){const h=s=>{s=String(s??'');if(/^[=+\-@\t]/.test(s))s="'"+s;retur
   return'\ufeff'+R.join('\r\n')}
 $('aFcsv').onclick=()=>dosya('parca-fiyat-'+bugun()+'.csv',fiyat.csv());
 $('aCsv').onclick=()=>dosya('borc-takip-'+bugun()+'.csv',csv());
-$('aJson').onclick=()=>dosya('borc-takip-yedek-'+bugun()+'.json',JSON.stringify({uygulama:'borc-takip',surum:1,tarih:bugun(),ayar,kisiler,parcalar:fiyat.hepsi()},null,1));
+$('aJson').onclick=()=>dosya('borc-takip-yedek-'+bugun()+'.json',JSON.stringify({uygulama:'borc-takip',surum:1,tarih:bugun(),ayar,kisiler,parcalar:fiyat.hepsi(),eksikler:Object.fromEntries(Object.entries(eks.m||{}).filter(([,x])=>!x.sil))},null,1));
 function yedekOku(m){const j=JSON.parse(m);if(j?.uygulama!=='borc-takip'||!Array.isArray(j.kisiler??=[]))throw 0;
-  yukleP=fiyat.yedekOku(j.parcalar);return j.kisiler.map(k=>{if(!/^[\w-]{4,60}$/.test(k.id)||typeof k.ad!=='string'||!k.ad.trim())throw 0;const h={};
+  yukleP=fiyat.yedekOku(j.parcalar);yukleE=eksOku(j.eksikler);return j.kisiler.map(k=>{if(!/^[\w-]{4,60}$/.test(k.id)||typeof k.ad!=='string'||!k.ad.trim())throw 0;const h={};
     for(const[i,x]of Object.entries(k.h||{})){if(!x||x.sil)continue;if(!/^[\w-]{4,60}$/.test(i)||!IS[x.tip]||!PB.includes(x.pb)||!Number.isInteger(x.tutar)||x.tutar<=0||!tarihOk(x.tarih))throw 0;h[i]={tip:x.tip,tutar:x.tutar,pb:x.pb,acik:String(x.acik||'').slice(0,200),tarih:x.tarih,vade:tarihOk(x.vade)?x.vade:null,parca:parcaT(x.parca),ozgun:x.ozgun&&Number.isInteger(x.ozgun.tutar)&&x.ozgun.tutar>0&&x.ozgun.kur>0?{tutar:x.ozgun.tutar,pb:'TRY',kur:Number(x.ozgun.kur)}:null,sil:false,ts:Number(x.ts)||0}}
     return{id:k.id,ad:k.ad.slice(0,80),tel:String(k.tel||'').slice(0,24),not:String(k.not||'').slice(0,200),tur:k.tur==='toptanci'?'toptanci':'musteri',ts:Number(k.ts)||0,...(k.gizli===true||bul(k.id)?.gizli?{gizli:true}:{}),h}})}
-$('aDosya').onchange=async ev=>{const f=ev.target.files[0];errEl('dAyar').textContent='';yukle=null;$('aYukle').hidden=true;if(!f)return;try{yukle=yedekOku(await f.text());$('aBilgi').textContent=`${yukle.length} kişi ve ${yukleP.length} parça fiyatı bulundu. ${yukle.filter(k=>bul(k.id)).length} kişi ve ${yukleP.filter(k=>fiyat.var(k[0])).length} fiyat şu an kayıtlı, yedekteki haline dönecek.`;$('aYukle').hidden=!yukle.length&&!yukleP.length}catch{errEl('dAyar').textContent='Bu dosya geçerli bir borç takip yedeği değil.'}};
-$('aYukle').onclick=async()=>{const L=yukle,b=$('aYukle');if(!L)return;b.disabled=true;let i=0;try{for(const{id,...v}of L){await yaz(()=>kDoc(id).set(v));$('aBilgi').textContent=`${++i} / ${L.length} kişi yüklendi`}if(yukleP.length)await fiyat.parcaYaz(yukleP,n=>$('aBilgi').textContent=`${n} / ${yukleP.length} fiyat yüklendi`);kapat('dAyar');tost(i+' kişi'+(yukleP.length?' ve '+yukleP.length+' fiyat':'')+' geri yüklendi')}catch(e){errEl('dAyar').textContent=`${i} kişi yüklendi, kalanı yüklenemedi. `+hataY(e)}finally{b.disabled=false}};
+$('aDosya').onchange=async ev=>{const f=ev.target.files[0];errEl('dAyar').textContent='';yukle=null;$('aYukle').hidden=true;if(!f)return;try{yukle=yedekOku(await f.text());$('aBilgi').textContent=`${yukle.length} kişi ve ${yukleP.length} parça fiyatı bulundu. ${yukle.filter(k=>bul(k.id)).length} kişi ve ${yukleP.filter(k=>fiyat.var(k[0])).length} fiyat şu an kayıtlı, yedekteki haline dönecek.${yukleE?` ${Object.keys(yukleE).length} eksik parça da var.`:''}`;$('aYukle').hidden=!yukle.length&&!yukleP.length&&!yukleE}catch{errEl('dAyar').textContent='Bu dosya geçerli bir borç takip yedeği değil.'}};
+$('aYukle').onclick=async()=>{const L=yukle,b=$('aYukle');if(!L)return;b.disabled=true;let i=0;try{for(const{id,...v}of L){await yaz(()=>kDoc(id).set(v));$('aBilgi').textContent=`${++i} / ${L.length} kişi yüklendi`}if(yukleP.length)await fiyat.parcaYaz(yukleP,n=>$('aBilgi').textContent=`${n} / ${yukleP.length} fiyat yüklendi`);if(yukleE)await eksYaz({m:yukleE});kapat('dAyar');tost(i+' kişi'+(yukleP.length?' ve '+yukleP.length+' fiyat':'')+' geri yüklendi')}catch(e){errEl('dAyar').textContent=`${i} kişi yüklendi, kalanı yüklenemedi. `+hataY(e)}finally{b.disabled=false}};
 
 // ---- cihazlar arası eşitleme
 const es=window.esitle;
@@ -654,7 +703,7 @@ $('fHar').addEventListener('input',e=>{const t=e.target;if(t.id==='hTutar'||t.na
 $('mMetin').oninput=mesYenile;
 $('mKopya').onclick=async()=>{try{await navigator.clipboard.writeText($('mMetin').value);tost('Mesaj kopyalandı');kapat('dMes')}catch{$('mMetin').select()}};
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const D=b.dataset;
-  if(D.sek){sekme(D.sek);scrollTo(0,0);document.querySelector(`#${D.sek==='fiyat'?'fiyatlar':'borclar'} [data-sek=${D.sek}]`).focus({preventScroll:true});return}if('ayar'in D){acAyar();return}
+  if(D.sek){sekme(D.sek);scrollTo(0,0);document.querySelector(`#${{fiyat:'fiyatlar',eksik:'eksikler'}[D.sek]||'borclar'} [data-sek=${D.sek}]`).focus({preventScroll:true});return}if('ayar'in D){acAyar();return}
   if('kapat'in D)b.closest('dialog').close();
   else if('yeni'in D)acKisi();
   else if(D.f){filtre=filtre===D.f?'hepsi':D.f;ciz()}
@@ -817,6 +866,7 @@ async function basla(d){
     if(!s.metadata.fromCache){clearTimeout(z);durum('')}
     kisiler=s.docs.map(x=>({...x.data(),id:x.id}));hazir=true;ciz();dlgGeri();
   },e=>{clearTimeout(z);durum(e.code==='revoked'?'Bağlantı kapandı. Sayfayı yeniden aç.':'Kayıtlar açılamadı. Sayfayı yeniden aç.')});
+  db.doc('eksik/liste').onSnapshot(s=>{eks=s.data()||{};eksVar=s.exists;if(!s.metadata.fromCache)eksHazir=true;eksCiz()},()=>{});
   db.doc('ayar/genel').onSnapshot(s=>{ayar=s.data()||{};if(!s.metadata.fromCache){ayarHazir=true;ilkAcilis()}ciz();fiyat.ciz()},()=>{});
 }
 window.claude?.hot?.ready?window.claude.hot.ready(basla):basla(window.claude?.hot?.data);
