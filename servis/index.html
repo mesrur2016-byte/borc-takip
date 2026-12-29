@@ -189,7 +189,7 @@ h2{font-size:22px;line-height:1.2}
 </form>
 <section aria-label="Cihazlar">
  <div class="bas2"><div class="mini" id="sekL" role="group" aria-label="Durum"></div></div>
- <input id="ara" type="search" placeholder="Ad, model veya numara ara" aria-label="Ara">
+ <input id="ara" type="search" placeholder="Müşteri, telefon veya model ara" aria-label="Ara">
  <div id="list"></div>
 </section>
 </main>
@@ -269,11 +269,11 @@ let sek=0,duzen=null,tostZ,geri=null,des='';
 const L=()=>Object.entries(D.veri).map(([id,x])=>({id,...x})).filter(x=>!x.sil&&typeof x.model==='string');
 const DU=['Yapılacak','Yapıldı','Teslim edildi'];
 const kilitY=x=>x.kilit==='pin'?'Şifre: '+x.sifre:x.kilit==='desen'?'Desen: '+[...x.sifre].join('-'):x.kilit==='yok'?'Şifre yok':'';
-function ciz(){const A=L(),n=[0,0,0];for(const x of A)n[x.d||0]++;const q=sade($('ara').value.trim()).split(/\s+/).filter(Boolean);
+function ciz(){const A=L().filter(x=>x.d!==2),n=[0,0];for(const x of A)n[x.d||0]++;const q=sade($('ara').value.trim()).split(/\s+/).filter(Boolean);
   $('ozet').textContent=`${n[0]} yapılacak, ${n[1]} teslim bekliyor`;
-  $('sekL').innerHTML=DU.map((a,i)=>`<button type="button" data-d="${i}" aria-pressed="${!q.length&&i===sek}">${a} ${n[i]}</button>`).join('');
-  const R=A.filter(x=>q.length?q.every(k=>sade([x.no,x.ad,x.tel,x.model,x.ariza].join(' ')).includes(k)):(x.d||0)===sek).sort((a,b)=>sek||q.length?(b.ts||0)-(a.ts||0):(a.ts||0)-(b.ts||0));
-  $('list').innerHTML=R.slice(0,200).map(x=>`<div class="ka${duzen===x.id?' sec':''}"><button type="button" class="kaA" data-duz="${esc(x.id)}" title="Düzenle"><b>${esc(x.model)}</b><span>${esc(x.ariza)}</span><small>${[`No ${x.no}`,x.ad,tarihY(x.tarih),q.length?DU[x.d||0]:''].filter(Boolean).map(esc).join(' · ')}</small>${x.tn?`<small class="tn">Teknisyen: ${esc(x.tn)}</small>`:''}</button><strong>${Number.isInteger(x.fiyat)?para(x.fiyat):''}</strong><div class="kaB"><button type="button" data-bas="${esc(x.id)}">Yazdır</button>${x.d===1?`<button type="button" class="main" data-git="2" data-id="${esc(x.id)}">Teslim et</button>`:x.d===2?`<button type="button" data-git="1" data-id="${esc(x.id)}">Geri al</button>`:`<button type="button" data-git="1" data-id="${esc(x.id)}">Yapıldı</button>`}</div></div>`).join('')||`<p class="bosluk">${q.length?'Aramaya uyan kayıt yok.':['Bekleyen cihaz yok. Soldaki formu doldur, kayıt burada görünür.','Yapılmış, teslim bekleyen cihaz yok.','Teslim edilen cihaz yok.'][sek]}</p>`}
+  $('sekL').innerHTML=DU.slice(0,2).map((a,i)=>`<button type="button" data-d="${i}" aria-pressed="${!q.length&&i===sek}">${a} ${n[i]}</button>`).join('');
+  const tq=telN($('ara').value),R=(q.length?L():A).filter(x=>q.length?q.every(k=>sade([x.no,x.ad,x.tel,x.model,x.ariza].join(' ')).includes(k))||tq.length>3&&telN(x.tel).includes(tq):(x.d||0)===sek).sort((a,b)=>sek||q.length?(b.ts||0)-(a.ts||0):(a.ts||0)-(b.ts||0));
+  $('list').innerHTML=R.slice(0,200).map(x=>`<div class="ka${duzen===x.id?' sec':''}"><button type="button" class="kaA" data-${x.d===2?'yk':'duz'}="${esc(x.id)}" title="${x.d===2?'Bu müşteriye yeni kayıt aç':'Düzenle'}"><b>${esc(x.model)}</b><span>${esc(x.ariza)}</span><small>${[`No ${x.no}`,x.ad,tarihY(x.tarih),q.length?DU[x.d||0]:'',x.d===2?once(x.tarih):''].filter(Boolean).map(esc).join(' · ')}</small>${x.tn?`<small class="tn">Teknisyen: ${esc(x.tn)}</small>`:''}</button><strong>${Number.isInteger(x.fiyat)?para(x.fiyat):''}</strong><div class="kaB">${x.d===2?`<button type="button" data-yk="${esc(x.id)}">Yeni kayıt</button>`:`<button type="button" data-bas="${esc(x.id)}">Yazdır</button>`}${x.d===2?'':x.d===1?`<button type="button" class="main" data-git="2" data-id="${esc(x.id)}">Teslim et</button>`:`<button type="button" data-git="1" data-id="${esc(x.id)}">Yapıldı</button>`}</div></div>`).join('')||`<p class="bosluk">${q.length?'Aramaya uyan kayıt yok.':['Bekleyen cihaz yok. Soldaki formu doldur, kayıt burada görünür.','Yapılmış, teslim bekleyen cihaz yok.'][sek]}</p>`}
 function tost(y,g){$('toastY').textContent=y;geri=g||null;$('toastG').hidden=!g;$('toast').hidden=false;clearTimeout(tostZ);tostZ=setTimeout(()=>$('toast').hidden=true,g?9000:4000)}
 const hataT=e=>tost(HATA[e?.code]||'Kaydedilemedi, tekrar dene.');
 
@@ -322,10 +322,10 @@ for(const e of document.querySelectorAll('[name=kilit],[name=sim]'))e.onchange=(
   g.onkeydown=e=>{if(/^[1-9]$/.test(e.key))desEkle(e.key);else if(e.key==='Backspace'){e.preventDefault();des=des.slice(0,-1);desCiz()}}}
 $('desS').onclick=()=>{des='';desCiz()};
 document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;const T=b.dataset;
-  if(T.d){sek=+T.d;$('ara').value='';ciz()}else if(T.duz)duzAc(T.duz);else if(T.gm)gecAl(T.gm);else if(T.gz)gecAl(T.gz,true);else if(T.bas)yazdir(D.veri[T.bas]);
+  if(T.d){sek=+T.d;$('ara').value='';ciz()}else if(T.duz)duzAc(T.duz);else if(T.gm)gecAl(T.gm);else if(T.gz)gecAl(T.gz,true);else if(T.yk){bosalt();gecAl(T.yk,true);scrollTo(0,0)}else if(T.bas)yazdir(D.veri[T.bas]);
   else if(T.git){const x=D.veri[T.id],d=+T.git,e={d:x.d||0,bts:x.bts||0,bt:x.bt||'',kilit:x.kilit,sifre:x.sifre,sim:x.sim};
     // teslimde telefonun şifreleri kayıttan silinir
-    try{await yazK(T.id,{d,...(d===1&&!x.d?{bts:Date.now(),bt:bugun()}:{}),...(d===2?{kilit:'',sifre:'',sim:''}:{})});tost(d===2?`No ${x.no} teslim edildi, şifresi silindi`:`No ${x.no} yapıldı`,()=>yazK(T.id,e))}catch(h){hataT(h)}}
+    try{await yazK(T.id,{d,...(d===1&&!x.d?{bts:Date.now(),bt:bugun()}:{}),...(d===2?{tt:bugun(),kilit:'',sifre:'',sim:''}:{})});tost(d===2?`No ${x.no} teslim edildi, şifresi silindi`:`No ${x.no} yapıldı`,()=>yazK(T.id,e))}catch(h){hataT(h)}}
   else if('kapat'in T)b.closest('dialog').close()});
 $('toastG').onclick=()=>{$('toast').hidden=true;geri?.()?.catch?.(hataT)};
 const kagCiz=()=>{$('olcu').hidden=sec('kagit')!=='etiket'};for(const e of document.querySelectorAll('[name=kagit]'))e.onchange=kagCiz;
