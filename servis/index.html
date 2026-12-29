@@ -165,7 +165,7 @@ h2{font-size:22px;line-height:1.2}
 #kagit .s{overflow-wrap:anywhere;margin-top:.12em}#kagit .s i{font-style:normal;font-weight:400}#kagit .s i::after{content:": "}#kagit .s span{font-weight:700}
 #kagit .de{flex:none;width:6.6em}#kagit .de svg{width:100%!important;height:auto!important}
 #kagit.fis .de{width:26mm}#kagit.fis .s{margin-top:.3em}
-@media print{#kagit.etiket{margin-left:var(--sol,0)}html,body{background:#fff;margin:0;padding:0;overflow:visible}body>*:not(#kagit){display:none!important}#kagit{visibility:visible;position:static;max-height:calc(var(--boy) - .3mm)}#kagit.fis{width:100%;max-width:80mm;max-height:none}}
+#kagit.rulo{padding-inline:3.5mm}#kagit .son{position:absolute;left:3.5mm;width:6mm;border-top:.4mm solid #000}@media print{#kagit.etiket{margin-left:var(--sol,0);position:relative}html,body{background:#fff;margin:0;padding:0;overflow:visible}body>*:not(#kagit){display:none!important}#kagit{visibility:visible;position:static;max-height:calc(var(--boy) - .3mm)}#kagit.fis{width:100%;max-width:80mm;max-height:none}}
 </style>
 <style id="sayfa"></style>
 </head>
@@ -197,7 +197,7 @@ h2{font-size:22px;line-height:1.2}
  <p class="lab" id="lG">Kağıt</p><div class="seg" role="radiogroup" aria-labelledby="lG"><label><input type="radio" name="kagit" value="fis" checked><span>Fiş 80 mm</span></label><label><input type="radio" name="kagit" value="etiket"><span>Yapışkanlı etiket</span></label></div>
  <div class="olcu" id="olcu" hidden><div><label for="aEn">Etiket eni (mm)</label><input id="aEn" inputmode="numeric" maxlength="5"></div><div><label for="aBoy">Etiket boyu (mm)</label><input id="aBoy" inputmode="numeric" maxlength="5"></div></div>
  <div id="yazK" hidden><p class="lab" id="lY">Etiketi basan yazıcı</p><div class="seg" role="radiogroup" aria-labelledby="lY"><label><input type="radio" name="yazici" value="fis" checked><span>Fiş yazıcısı</span></label><label><input type="radio" name="yazici" value="etk"><span>Etiket yazıcısı</span></label></div>
- <div id="solK"><label for="aSol">Soldan boşluk (mm), yazı sola kayık çıkarsa artır</label><input id="aSol" inputmode="numeric" maxlength="4"></div></div>
+ <div id="solK"><label for="aSol">Soldan boşluk (mm), yazı sola kayık çıkarsa artır</label><input id="aSol" inputmode="numeric" maxlength="4"><label for="aIler">Baskı sonu ilerleme (mm), yazı her etikette aşağı kayıyorsa artır, yukarı kayıyorsa azalt</label><input id="aIler" inputmode="decimal" maxlength="5"></div></div>
  <label for="aDuk">Dükkân adı (kağıdın üstüne yazılır)</label><input id="aDuk" maxlength="30">
  <p class="err" id="aErr" role="alert"></p>
  <div class="foot"><button type="button" id="bDene">Deneme kağıdı bas</button><button class="main">Kaydet</button></div>
@@ -222,7 +222,7 @@ const sade=s=>String(s||'').toLocaleLowerCase('tr').replace(/[ışğüöçâî]/
 const nes=x=>x&&typeof x==='object'&&!Array.isArray(x);
 
 // ---- kayıtlar bu bilgisayarın tarayıcı alanında durur; D: {veri:{id:kayıt},ay:ayarlar,es:eşitleme}
-const SURUM='Sürüm 6',AY={tur:'fis',en:58,boy:40,dukkan:'',yazici:'fis',sol:7},BOS={veri:{},ay:AY,es:null};let D=BOS;
+const SURUM='Sürüm 7',AY={tur:'fis',en:58,boy:40,dukkan:'',yazici:'fis',sol:7,iler:30.6},BOS={veri:{},ay:AY,es:null};let D=BOS;
 const vt=new Promise((c,r)=>{const i=indexedDB.open('servis-kayit',1);i.onupgradeneeded=()=>i.result.createObjectStore('d');i.onsuccess=()=>c(i.result);i.onerror=()=>r({code:'disk'})});vt.catch(()=>{});
 const kanal=window.BroadcastChannel?new BroadcastChannel('servis-kayit'):null;
 const okuD=()=>vt.then(v=>new Promise((c,r)=>{const i=v.transaction('d').objectStore('d').get('d');i.onsuccess=()=>{D=i.result||BOS;c()};i.onerror=()=>r({code:'disk'})}));
@@ -309,10 +309,12 @@ async function kaydet(bas){if(mesgul)return;const h=(y,i)=>{$('fErr').textConten
 // ---- kağıt: fiş yazıcısında sayfa, yazıcının kendi kağıdıyla aynı ve dik verilir (kısa verilince Edge onu ortaladı, enine verilince yazı yan döndü); etikette yazı kağıda sığana kadar küçülür
 function yazdir(x){const a={...AY,...D.ay},E=a.tur==='etiket',k=$('kagit');k.className=a.tur;k.hidden=false;
   const s=(b,y)=>y?`<div class="s"><i>${b}</i><span>${esc(y)}</span></div>`:'';
-  k.innerHTML=`<div class="ic"><div class="bas"><b>No ${esc(x.no||'deneme')}</b><span>${esc(x.no?a.dukkan:SURUM+(E?` ${a.yazici} ${a.en}x${a.boy} +${a.sol}`:' fiş'))}</span><span>${tarihY(x.tarih)}</span></div><div class="ad">${esc(x.ad)}</div>${x.tel?`<div>${esc(x.tel)}</div>`:''}<div class="mo">${esc(x.model)}</div><div class="go"><div class="me">${s('Arıza',x.ariza)}${s('Fiyat',Number.isInteger(x.fiyat)?para(x.fiyat):'Söylenmedi')}${x.kilit==='desen'?s('Şifre','Desen'):x.kilit==='pin'?s('Şifre',x.sifre):x.kilit==='yok'?s('Şifre','Yok'):''}${x.kilit?s('SIM kilidi',x.sim||'Yok'):''}</div>${x.kilit==='desen'?`<div class="de">${desenSvg(x.sifre)}</div>`:''}</div></div>`;
+  k.innerHTML=`<div class="ic"><div class="bas"><b>No ${esc(x.no||'deneme')}</b><span>${esc(x.no?a.dukkan:SURUM+(E?` ${a.yazici} ${a.en}x${a.boy} +${a.sol} i${a.iler}`:' fiş'))}</span><span>${tarihY(x.tarih)}</span></div><div class="ad">${esc(x.ad)}</div>${x.tel?`<div>${esc(x.tel)}</div>`:''}<div class="mo">${esc(x.model)}</div><div class="go"><div class="me">${s('Arıza',x.ariza)}${s('Fiyat',Number.isInteger(x.fiyat)?para(x.fiyat):'Söylenmedi')}${x.kilit==='desen'?s('Şifre','Desen'):x.kilit==='pin'?s('Şifre',x.sifre):x.kilit==='yok'?s('Şifre','Yok'):''}${x.kilit?s('SIM kilidi',x.sim||'Yok'):''}</div>${x.kilit==='desen'?`<div class="de">${desenSvg(x.sifre)}</div>`:''}</div></div>`;
   const ic=k.firstChild,mm=96/25.4;k.style.cssText='';let en=a.en,boy=a.boy;const S=E&&a.yazici==='etk';k.style.setProperty('--sol',(S?0:a.sol)+'mm');
-  if(E){k.style.width=en+'mm';k.style.height=boy+'mm';let p=Math.min(15,boy/3);for(;p>5;p-=.25){k.style.fontSize=p+'pt';if(ic.scrollHeight<=k.clientHeight-2.4*mm&&ic.scrollWidth<=ic.clientWidth+1)break}}
-  $('sayfa').textContent=S?`@page{size:${en}mm ${boy}mm;margin:0}`:'@page{size:72mm 210mm;margin:0}';k.style.setProperty('--boy',boy+'mm');window.print()}
+  // fiş yazıcısı etiket aralarını görmez: son siyah satırdan sonra hep aynı kadar (iler) ilerler. Bitiş çizgisi hep aynı yere konur, toplam ilerleme etiket adımının tam katı olur. iler 16 mm altına inerse etiket atlamaz, yazı kalan yere küçülür
+  const ADIM=boy+2.5;let son=0,yer=boy;if(E&&!S){let n=1;while(n*ADIM-a.iler<boy*.65)n++;son=n*ADIM-a.iler;yer=Math.min(boy,son);boy=son+3.8;k.classList.add('rulo')}
+  if(E){k.style.width=en+'mm';k.style.height=boy+'mm';let p=Math.min(15,yer/3);for(;p>5;p-=.25){k.style.fontSize=p+'pt';if(ic.scrollHeight<=(yer-2.4)*mm&&ic.scrollWidth<=ic.clientWidth+1)break}}
+  if(son)k.insertAdjacentHTML('beforeend',`<i class="son" style="top:${son-.4}mm"></i>`);$('sayfa').textContent=S?`@page{size:${en}mm ${boy}mm;margin:0}`:'@page{size:72mm 210mm;margin:0}';k.style.setProperty('--boy',boy+'mm');window.print()}
 
 // ---- düğmeler
 $('form').addEventListener('submit',e=>{e.preventDefault();kaydet(true)});$('bKay').onclick=()=>kaydet(false);$('bVaz').onclick=bosalt;$('ara').oninput=ciz;$('fAd').oninput=$('fTel').oninput=gecCiz;
@@ -330,8 +332,8 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('button')
   else if('kapat'in T)b.closest('dialog').close()});
 $('toastG').onclick=()=>{$('toast').hidden=true;geri?.()?.catch?.(hataT)};
 const kagCiz=()=>{$('olcu').hidden=$('yazK').hidden=sec('kagit')!=='etiket';$('solK').hidden=sec('yazici')==='etk'};for(const e of document.querySelectorAll('[name=kagit],[name=yazici]'))e.onchange=kagCiz;
-$('bAyar').onclick=()=>{const a={...AY,...D.ay};isle('kagit',a.tur);isle('yazici',a.yazici);$('aSol').value=a.sol;$('aEn').value=a.en;$('aBoy').value=a.boy;$('aDuk').value=a.dukkan;$('aErr').textContent=$('eErr').textContent='';kagCiz();esCiz();$('surum').textContent=SURUM;$('dAyar').showModal()};
-const ayOku=()=>{const en=+$('aEn').value.replace(',','.'),boy=+$('aBoy').value.replace(',','.'),t=sec('kagit');if(t==='etiket'&&!(en>=30&&en<=110&&boy>=20&&boy<=200)){$('aErr').textContent='Etiket ölçüsü anlaşılmadı. En 30 ile 110, boy 20 ile 200 mm arasında olmalı.';return null}const sol=+$('aSol').value.replace(',','.');if(t==='etiket'&&!(sol>=0&&sol<=40)){$('aErr').textContent='Soldan boşluk 0 ile 40 mm arasında olmalı.';return null}return{tur:t,en:en||58,boy:boy||40,dukkan:$('aDuk').value.trim(),yazici:sec('yazici'),sol:sol>=0&&sol<=40?sol:0}};
+$('bAyar').onclick=()=>{const a={...AY,...D.ay};isle('kagit',a.tur);isle('yazici',a.yazici);$('aSol').value=a.sol;$('aIler').value=a.iler;$('aEn').value=a.en;$('aBoy').value=a.boy;$('aDuk').value=a.dukkan;$('aErr').textContent=$('eErr').textContent='';kagCiz();esCiz();$('surum').textContent=SURUM;$('dAyar').showModal()};
+const ayOku=()=>{const en=+$('aEn').value.replace(',','.'),boy=+$('aBoy').value.replace(',','.'),t=sec('kagit');if(t==='etiket'&&!(en>=30&&en<=110&&boy>=20&&boy<=200)){$('aErr').textContent='Etiket ölçüsü anlaşılmadı. En 30 ile 110, boy 20 ile 200 mm arasında olmalı.';return null}const sol=+$('aSol').value.replace(',','.');if(t==='etiket'&&!(sol>=0&&sol<=40)){$('aErr').textContent='Soldan boşluk 0 ile 40 mm arasında olmalı.';return null}const iler=+$('aIler').value.replace(',','.'),iy=iler>=0&&iler<=80&&$('aIler').value.trim();if(t==='etiket'&&!iy){$('aErr').textContent='Baskı sonu ilerleme 0 ile 80 mm arasında olmalı.';return null}return{tur:t,en:en||58,boy:boy||40,dukkan:$('aDuk').value.trim(),yazici:sec('yazici'),sol:sol>=0&&sol<=40?sol:0,iler:iy?iler:30.6}};
 const ayYaz=async()=>{const a=ayOku();if(!a)return false;try{await degis(s=>({...s,ay:a}));return true}catch(e){$('aErr').textContent=HATA[e?.code]||HATA.disk;return false}};
 $('fAyar').addEventListener('submit',async e=>{e.preventDefault();if(await ayYaz()){$('dAyar').close();tost('Ayarlar kaydedildi')}});
 $('bDene').onclick=async()=>{if(await ayYaz()){$('dAyar').close();yazdir({no:0,ad:'Deneme Müşteri',tel:'0555 000 00 00',model:'iPhone 11',ariza:'Ekran kırık, pil değişecek',fiyat:150000,kilit:'desen',sifre:'14789',sim:'1234',tarih:bugun()})}};
