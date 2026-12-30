@@ -198,7 +198,7 @@ main.liste{padding-top:10px}.ozet{display:flex;justify-content:space-between;ali
  <p class="xB" id="rSay"></p><p class="ust" id="rSon" style="margin-top:4px"></p>
 </div></header>
 <main class="wrap liste"><form id="rForm" class="ur" novalidate><input id="rAd" maxlength="120" autocomplete="off" placeholder="Bozuk ürün, iPhone 11 ekran" aria-label="Bozuk ürün"><input id="rAdet" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Adet" aria-label="Adet"><input id="rFiyat" inputmode="decimal" maxlength="9" autocomplete="off" placeholder="Tanesi $" aria-label="Tanesi kaç dolar"><button class="main" id="rEkle">Ekle</button></form><p class="err" id="rErr" role="alert"></p><div id="rOner" class="oner"></div>
- <div id="rOzet" style="margin:12px 0 4px"></div><div id="rList"></div><div class="alt" id="rAlt" hidden><button type="button" class="main" id="rHat">WhatsApp'ta listeyi gönder</button></div></main>
+ <div id="rOzet" style="margin:12px 0 4px"></div><div id="rList"></div><div class="alt" id="rAlt" hidden><button type="button" id="rPdf">PDF yap</button><button type="button" class="main" id="rHat">WhatsApp</button></div></main>
 </div>
 <div id="hesaplar" hidden>
 <header class="mavi"><div class="wrap">
@@ -210,7 +210,7 @@ main.liste{padding-top:10px}.ozet{display:flex;justify-content:space-between;ali
 </div>
 <dialog id="dUr" aria-labelledby="zB"><form id="fUr" novalidate><h2 id="zB">Düzenle</h2>
  <label for="zAd">Ürün</label><input id="zAd" maxlength="120" autocomplete="off"><label for="zAdet">Adet</label><input id="zAdet" inputmode="numeric" maxlength="3" autocomplete="off"><label for="zFiyat">Tanesi ($)</label><input id="zFiyat" inputmode="decimal" maxlength="9" autocomplete="off">
- <div id="zKarK"><label for="zKar">Tanesine eklenen kâr ($)</label><input id="zKar" inputmode="decimal" maxlength="7" autocomplete="off"></div><div id="zNotK"><label for="zNot">Not (mesaja yazılmaz)</label><input id="zNot" maxlength="200" autocomplete="off" placeholder="Arızası, kimin cihazı"></div>
+ <div id="zKarK"><label for="zKar">Tanesine eklenen kâr ($)</label><input id="zKar" inputmode="decimal" maxlength="7" autocomplete="off"></div><div id="zNotK"><label for="zNot">Not (mesaja ve PDF'e yazılmaz)</label><input id="zNot" maxlength="200" autocomplete="off" placeholder="Arızası, kimin cihazı"></div>
  <p class="err" role="alert"></p><div class="foot"><button type="button" class="danger" id="zSil">Sil</button><button type="button" data-kapat>Vazgeç</button><button class="main" id="zKaydet">Kaydet</button></div></form></dialog>
 <dialog id="dEks" aria-labelledby="yB"><form id="fEks" novalidate><h2 id="yB">Eksik parça</h2>
  <label for="yAd">Parça</label><input id="yAd" maxlength="120" autocomplete="off"><label for="yAdet">Adet</label><input id="yAdet" inputmode="numeric" maxlength="3" autocomplete="off">
@@ -560,27 +560,42 @@ function cizKisi(){
 
 // müşteriye verilecek hesap özeti: sayfa resim olarak çizilir (Türkçe harfler her cihazda aynı), PDF yalnız ASCII'dir
 function a85(b){let s='';for(let i=0;i<b.length;i+=4){const n=Math.min(4,b.length-i);let v=0,t='';for(let j=0;j<4;j++)v=v*256+(b[i+j]||0);if(n===4&&!v){s+='z';continue}for(let j=0;j<5;j++){t=String.fromCharCode(33+v%85)+t;v=Math.floor(v/85)}s+=t.slice(0,n+1)}return s+'~>'}
-async function pdfYap(k){const o=hesap(k),y=k.tur==='toptanci'?-1:1,W=1240,Y=1754,c=document.createElement('canvas'),g=c.getContext('2d'),F='px Archivo,Arial,sans-serif',M='#1c3194',G='#5b6385';
+const pW=1240,pY=1754,pM='#1c3194',pG='#5b6385';
+async function pdfTuval(){const W=pW,Y=pY,M=pM,G=pG,c=document.createElement('canvas'),g=c.getContext('2d'),F='px Archivo,Arial,sans-serif';
   c.width=1736;c.height=2456;try{await document.fonts.load('600 20'+F,'Ağ₺')}catch{}
   const yz=(t,x,yy,b=22,w=400,r='#12183a',sag=0)=>{g.font=w+' '+b+F;g.fillStyle=r;g.textAlign=sag?'right':'left';g.fillText(t,x,yy)},cz=(yy,r='#dfe3f1')=>{g.fillStyle=r;g.fillRect(80,yy,1080,2)};
   const bol=(t,en,f)=>{g.font=f+F;const R=[''],s=a=>g.measureText(a).width<=en;for(const w of t.split(/\s+/)){const e=R[R.length-1],a=e?e+' '+w:w;if(s(a)){R[R.length-1]=a;continue}if(e)R.push('');let p='';for(const h of w){if(!s(p+h)){R[R.length-1]=p;R.push('');p=''}p+=h}R[R.length-1]=p}return R};
+  const N=[],sayfa=()=>{g.setTransform(1.4,0,0,1.4,0,0);g.fillStyle='#fff';g.fillRect(0,0,W,Y+1)},bant=t=>{g.fillStyle=M;g.fillRect(0,0,W,120);yz(ayar.dukkan||t,80,76,36,700,'#fff');if(ayar.dukkan)yz(t,1160,74,26,500,'#fff',1)},son=(i,n)=>{yz(`Sayfa ${i+1} / ${n}`,1160,Y-50,18,400,G,1);N.push(Uint8Array.from(atob(c.toDataURL('image/jpeg',.85).split(',')[1]),h=>h.charCodeAt(0)))};
+  return{yz,cz,bol,sayfa,bant,son,N}}
+async function pdfYap(k){const Y=pY,M=pM,G=pG,o=hesap(k),y=k.tur==='toptanci'?-1:1,{yz,cz,bol,sayfa,bant,son,N}=await pdfTuval();
   const ad=bol(k.ad,1080,'700 40'),bas=250+ad.length*48,L=o.H.map(x=>({a:bol((isAd(x)||(IS[x.tip]*y>0?'Borç':'Ödeme'))+(x.ozgun?` (${para(x.ozgun.tutar,'TRY')} ödendi, 1 $ = ${kurY(x.ozgun.kur)} ₺)`:''),385,'500 22'),x,b:IS[x.tip]*y>0}));
   const T=PB.filter(p=>L.some(l=>l.x.pb===p)),top=(p,b)=>L.filter(l=>l.x.pb===p&&l.b===b).reduce((t,l)=>t+l.x.tutar,0),tlY=T.includes('USD')&&o.bak.USD&&kur();
   const S=[[]];let yy=bas+60;for(const l of L){const h=l.a.length*30+22;if(yy+h>Y-120){S.push([]);yy=170}S[S.length-1].push(l);yy+=h}if(yy+60+T.length*120+(tlY?60:0)>Y-120)S.push([]);
-  const N=[];S.forEach((R,i)=>{g.setTransform(1.4,0,0,1.4,0,0);g.fillStyle='#fff';g.fillRect(0,0,W,Y+1);let q=110;
-    if(!i){g.fillStyle=M;g.fillRect(0,0,W,120);yz(ayar.dukkan||'Hesap özeti',80,76,36,700,'#fff');if(ayar.dukkan)yz('Hesap özeti',1160,74,26,500,'#fff',1);
+  S.forEach((R,i)=>{sayfa();let q=110;
+    if(!i){bant('Hesap özeti');
       ad.forEach((a,j)=>yz(a,80,200+j*48,40,700));yz(uzun(bugun())+' tarihli hesap özeti',80,195+ad.length*48,22,400,G);q=bas}
     if(R.length){for(const[t,x,s]of[['Tarih',80],['Açıklama',235],['Borç',820,1],['Ödeme',990,1],['Bakiye',1160,1]])yz(t,x,q+20,20,600,G,s);cz(q+38,M);q+=60}
     for(const{a,x,b}of R){yz(x.tarih.split('-').reverse().join('.'),80,q+22);a.forEach((t,j)=>yz(t,235,q+22+j*30,22,500));yz(para(x.tutar,x.pb),b?820:990,q+22,22,600,b?'#12183a':'#13795b',1);yz(para(y*x.kalan,x.pb),1160,q+22,22,400,G,1);q+=a.length*30+22;cz(q-12)}
     if(i===S.length-1){q+=30;for(const p of T){const b=y*o.bak[p];yz(`Toplam borç ${para(top(p,true),p)}, toplam ödeme ${para(top(p,false),p)}`,1160,q+20,22,400,G,1);yz((b<0?'Fazla ödeme: ':y>0?'Kalan borç: ':'Kalan borcumuz: ')+para(Math.abs(b),p),1160,q+70,36,700,M,1);q+=120}
       if(tlY)yz(`Hepsi TL olarak: ${para(y*o.net,'TRY')} (1 $ = ${kurY(kur())} ₺)`,1160,q+10,24,500,'#12183a',1)}
-    yz(`Sayfa ${i+1} / ${S.length}`,1160,Y-50,18,400,G,1);N.push(Uint8Array.from(atob(c.toDataURL('image/jpeg',.85).split(',')[1]),h=>h.charCodeAt(0)))});
+    son(i,S.length)});return pdfSar(N)}
+function pdfSar(N){
   let d='%PDF-1.4\n';const X=[],ob=t=>{X.push(d.length);d+=`${X.length} 0 obj\n${t}\nendobj\n`},ak=(s,t)=>`<<${s}/Length ${t.length}>>stream\n${t}\nendstream`;
   ob('<</Type/Catalog/Pages 2 0 R>>');ob(`<</Type/Pages/Count ${N.length}/Kids[${N.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`);
   N.forEach((b,i)=>{const n=3+i*3;ob(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents ${n+1} 0 R/Resources<</XObject<</I ${n+2} 0 R>>>>>>`);ob(ak('','q 595 0 0 842 0 0 cm /I Do Q'));ob(ak('/Type/XObject/Subtype/Image/Width 1736/Height 2456/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter[/ASCII85Decode/DCTDecode]',a85(b)))});
   const s=d.length;return d+`xref\n0 ${X.length+1}\n0000000000 65535 f \n${X.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${X.length+1}/Root 1 0 R>>\nstartxref\n${s}\n%%EOF\n`}
-async function pdfVer(b){const k=bul(secili);if(!k)return;b.disabled=true;const t=new Date(),n=`Hesap-${k.ad.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')}-${bugun()}-${String(t.getHours()).padStart(2,'0')}${String(t.getMinutes()).padStart(2,'0')}.pdf`;
-  try{if(!indir)throw 0;await indir.save({filename:n,data:await pdfYap(k)});tost('PDF hazır: '+n)}catch(e){if(e?.code!=='declined')tost('PDF kaydedilemedi. Tekrar dene.')}finally{b.disabled=false}}
+// parçacıya verilecek iade listesi: bitmemiş iadeler, türüne göre; notlar yazılmaz
+async function iadePdf(){const Y=pY,M=pM,G=pG,A=urL('iade').filter(x=>!x.bitti),{yz,cz,bol,sayfa,bant,son,N}=await pdfTuval(),C=cinsL(A),n=A.reduce((t,x)=>t+x.adet,0),S=[[]];let yy=270;
+  const koy=(s,h,pay=0)=>{if(yy+h+pay>Y-110){S.push([]);yy=130}S[S.length-1].push({...s,h});yy+=h};
+  for(const[t,o]of C){koy({t,o},62,50);for(const x of A.filter(x=>cins(x.ad)===t)){const a=bol(x.ad,640,'500 22');koy({x,a},a.length*30+20)}}koy({son:1},120);
+  S.forEach((R,i)=>{sayfa();let q=70;if(!i){bant('İade listesi');yz(uzun(bugun())+' tarihli iade listesi',80,185,22,400,G);q=210}
+    for(const[t,x,s]of[['Ürün',80],['Adet',830,1],['Tanesi',990,1],['Tutar',1160,1]])yz(t,x,q+20,20,600,G,s);cz(q+38,M);q+=60;
+    for(const{t,o,x,a,h}of R){if(t){yz(t,80,q+38,24,700,M);yz(o.n+' adet',830,q+38,22,600,M,1);yz(usd(o.t),1160,q+38,22,600,M,1);cz(q+52)}
+      else if(x){a.forEach((l,j)=>yz(l,80,q+24+j*30,22,500));yz(String(x.adet),830,q+24,22,400,'#12183a',1);yz(usd(x.fiyat),990,q+24,22,400,G,1);yz(usd(x.adet*x.fiyat),1160,q+24,22,600,'#12183a',1);cz(q+h-10)}
+      else yz(`Toplam: ${n} ürün, ${usd(urT(A))}`,1160,q+75,36,700,M,1);q+=h}son(i,S.length)});return pdfSar(N)}
+async function pdfVer(b,bas,yap){b.disabled=true;const t=new Date(),n=`${bas}-${bugun()}-${String(t.getHours()).padStart(2,'0')}${String(t.getMinutes()).padStart(2,'0')}.pdf`;
+  try{if(!indir)throw 0;await indir.save({filename:n,data:await yap()});tost('PDF hazır: '+n)}catch(e){if(e?.code!=='declined')tost('PDF kaydedilemedi. Tekrar dene.')}finally{b.disabled=false}}
+const pdfKisi=b=>{const k=bul(secili);if(k)pdfVer(b,'Hesap-'+k.ad.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,''),()=>pdfYap(k))};
 const errEl=d=>$(d).querySelector('.err');
 function ac(d){const e=errEl(d);if(e)e.textContent='';if(!$(d).open)$(d).showModal()}
 const kapat=d=>{$(d).close()};
@@ -742,7 +757,7 @@ const urSil=(t,id,x)=>()=>tost(x.ad+' silindi',()=>UR[t].yaz({m:{[id]:{sil:false
 $('zSil').onclick=()=>{const{t,id}=ctx,x=UR[t].v.m[id];kaydet('dUr','zSil',()=>UR[t].db({m:{[id]:{sil:true}}}),urSil(t,id,x))};
 const dene=async f=>{try{await f()}catch(e){tost(hataY(e))}};
 $('qSil').onclick=()=>dene(async()=>{const d=JSON.parse(JSON.stringify(UR.hesap.v)),p=()=>db.doc('hesap/liste');await yaz(()=>p().set({m:{},karli:karli()}));tost('Hesap temizlendi',()=>yaz(()=>p().set(d)))});
-$('rHat').onclick=()=>acHat('iade');
+$('rHat').onclick=()=>acHat('iade');$('rPdf').onclick=()=>pdfVer($('rPdf'),'Iade-listesi',iadePdf);
 document.addEventListener('click',ev=>{const D=ev.target.closest('button')?.dataset;if(!D)return;const i=D.uid;
   if(D.uoner)onerAl(D.uoner,i);else if(D.uduz)acUrun(D.uduz,i);else if(D.ukar)dene(async()=>{await UR.hesap.yaz({karli:D.ukar==='1'});onerCiz('hesap')});
   else if(D.ubit)dene(async()=>{const x=UR.iade.v.m[D.ubit],e=x.bitti||null,y=g=>UR.iade.yaz({m:{[D.ubit]:{bitti:g}}});await y(e?null:bugun());tost(x.ad+(e?' yeniden iadede':' iadesi bitti'),()=>y(e))});
@@ -862,7 +877,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   else if(D.har)acHar(secili,D.har);
   else if(D.h)acHar(secili,null,D.h);
   else if('mes'in D)acMes(secili);
-  else if('pdf'in D)pdfVer(b);
+  else if('pdf'in D)pdfKisi(b);
   else if(D.gizle)gizle(D.gizle,true);
   else if(D.goster)gizle(D.goster,false);
   else if('ozelk'in D)ozelGec(false);
