@@ -151,7 +151,7 @@ h2{font-size:22px;line-height:1.2}
 .ka strong{white-space:nowrap;font-size:17px}
 .kaB{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;max-width:440px}.kaB button{padding:8px 11px}
 .fo{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.fo:not(:empty){margin:10px 0}.fo figure{margin:0;min-width:0}.fo button{width:100%}.fo .foB{padding:0;height:96px;overflow:hidden;font-size:14px;font-weight:400;color:var(--soft)}.fo img{display:block;width:100%;height:100%;object-fit:cover}.fo .foS{display:none;margin-top:6px}.fo .acik{grid-column:1/-1}.fo .acik .foB{height:auto;min-height:96px}.fo .acik img{height:auto;object-fit:contain}.fo .acik .foS{display:block}
-.kaA .cg{color:var(--red);font-weight:500}
+.kaA .dz{color:var(--act);font-weight:600}.fy{padding:8px 11px;white-space:nowrap}.kaA .cg{color:var(--red);font-weight:500}
 #dFo textarea{min-height:84px}
 .bosluk{color:var(--soft);padding:40px 0;max-width:44ch}
 .olcu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -231,17 +231,18 @@ const FOTOH={ag:'İnternet yok, fotoğraf eklenemedi. Bağlantı gelince yeniden
 // dosya seçiciden gelenleri küçültür, sırayla ekler
 async function fotoEkle(I,n,ekle,yazAlan){const F=[...I.files];I.value='';if(n+F.length>10)throw{code:'cok'};for(const d of F){const b=await fotoKucult(d),p=Date.now().toString(36)+Math.random().toString(36).slice(2,8);await ekle(p,b);await yazAlan({['f_'+p]:Date.now()})}return F.length}
 document.addEventListener('click',ev=>{const b=ev.target.closest('.foB');if(b)b.parentNode.classList.toggle('acik')});
+// "1.500", "1500,50" -> kuruş; boş: null, anlaşılmayan: NaN
+const liraOku=s=>{s=s.replace(/[\s₺]|TL/gi,'');if(!s)return null;if(/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(s))s=s.replace(/\./g,'').replace(',','.');else if(/^\d+([.,]\d{1,2})?$/.test(s))s=s.replace(',','.');else return NaN;const k=Math.round(+s*100);return k<=1e10?k:NaN};
 
 const yeniId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const iki=n=>String(n).padStart(2,'0'),bugun=()=>{const d=new Date();return d.getFullYear()+'-'+iki(d.getMonth()+1)+'-'+iki(d.getDate())};
 const tarihY=t=>/^\d{4}-\d\d-\d\d$/.test(t||'')?t.split('-').reverse().join('.'):'';
 const para=k=>(k/100).toLocaleString('tr-TR',{minimumFractionDigits:k%100?2:0,maximumFractionDigits:2})+'\u00a0₺';
-const paraOku=s=>{s=s.replace(/[\s₺]|TL/gi,'');if(!s)return null;if(/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(s))s=s.replace(/\./g,'').replace(',','.');else if(/^\d+([.,]\d{1,2})?$/.test(s))s=s.replace(',','.');else return NaN;const k=Math.round(+s*100);return k<=1e10?k:NaN};
 const sade=s=>String(s||'').toLocaleLowerCase('tr').replace(/[ışğüöçâî]/g,c=>'isguocai'['ışğüöçâî'.indexOf(c)]);
 const nes=x=>x&&typeof x==='object'&&!Array.isArray(x);
 
 // ---- kayıtlar bu bilgisayarın tarayıcı alanında durur; D: {veri:{id:kayıt},ay:ayarlar,es:eşitleme}
-const SURUM='Sürüm 8',AY={tur:'fis',en:58,boy:40,dukkan:'',yazici:'fis',sol:7,iler:30.6},BOS={veri:{},ay:AY,es:null};let D=BOS;
+const SURUM='Sürüm 9',AY={tur:'fis',en:58,boy:40,dukkan:'',yazici:'fis',sol:7,iler:30.6},BOS={veri:{},ay:AY,es:null};let D=BOS;
 const vt=new Promise((c,r)=>{const i=indexedDB.open('servis-kayit',1);i.onupgradeneeded=()=>i.result.createObjectStore('d');i.onsuccess=()=>c(i.result);i.onerror=()=>r({code:'disk'})});vt.catch(()=>{});
 const kanal=window.BroadcastChannel?new BroadcastChannel('servis-kayit'):null;
 const okuD=()=>vt.then(v=>new Promise((c,r)=>{const i=v.transaction('d').objectStore('d').get('d');i.onsuccess=()=>{D=i.result||BOS;c()};i.onerror=()=>r({code:'disk'})}));
@@ -297,7 +298,7 @@ function esCiz(){const a=!!D.es;$('esY').textContent=!a?'Teknisyene bağlı değ
   $('eKur').hidden=a;$('eAcik').hidden=!a;$('eDurum').textContent=O.hata?HATA[O.hata]||HATA.yogun:O.son?'Son gönderim: '+new Date(O.son).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}):'Bağlanıyor…'}
 
 // ---- liste
-let sek=0,duzen=null,tostZ,geri=null,des='';
+let sek=0,duzen=null,duzIlk={},tostZ,geri=null,des='';
 const L=()=>Object.entries(D.veri).map(([id,x])=>({id,...x})).filter(x=>!x.sil&&typeof x.model==='string');
 // d: 0 yapılacak, 1 hazır, 2 teslim edildi, 3 iade (tamir edilmedi, geri verilecek); ia: 1 ise iade olarak çıktı
 const DU=['Yapılacak','Hazır','Teslim edildi','İade'],duY=x=>x.d===2&&x.ia?'İade edildi':DU[x.d||0];
@@ -306,7 +307,7 @@ function ciz(){const A=L().filter(x=>x.d!==2),n=[0,0,0,0];for(const x of A)n[x.d
   $('ozet').textContent=`${n[0]} yapılacak, ${n[1]} teslim bekliyor${n[3]?`, ${n[3]} iade`:''}`;
   $('sekL').innerHTML=[0,1,3].map(i=>`<button type="button" data-d="${i}" aria-pressed="${!q.length&&i===sek}">${DU[i]} ${n[i]}</button>`).join('');
   const tq=telN($('ara').value),R=(q.length?L():A).filter(x=>q.length?q.every(k=>sade([x.no,x.ad,x.tel,x.model,x.ariza].join(' ')).includes(k))||tq.length>3&&telN(x.tel).includes(tq):(x.d||0)===sek).sort((a,b)=>sek||q.length?(b.ts||0)-(a.ts||0):(a.ts||0)-(b.ts||0));
-  $('list').innerHTML=R.slice(0,200).map(x=>`<div class="ka${duzen===x.id?' sec':''}"><button type="button" class="kaA" data-${x.d===2?'yk':'duz'}="${esc(x.id)}" title="${x.d===2?'Bu müşteriye yeni kayıt aç':'Düzenle'}"><b>${esc(x.model)}</b><span>${esc(x.ariza)}</span><small>${[`No ${x.no}`,x.ad,tarihY(x.tarih),q.length?duY(x):'',x.d===2?once(x.tarih):'',fotoL(x).length&&fotoL(x).length+'\u00a0foto'].filter(Boolean).map(esc).join(' · ')}</small>${x.on?`<small class="cg">Cihazda: ${esc(x.on)}</small>`:''}${x.tn?`<small class="tn">Teknisyen: ${esc(x.tn)}</small>`:''}</button><strong>${Number.isInteger(x.fiyat)?para(x.fiyat):''}</strong><div class="kaB">${x.d===2?`<button type="button" data-yk="${esc(x.id)}">Yeni kayıt</button>`:`<button type="button" data-bas="${esc(x.id)}">Yazdır</button>`}<button type="button" data-foto="${esc(x.id)}">Foto ve not</button>${x.d===2?'':(x.d?[[0,'Geri al']]:[[1,'Hazır'],[3,'İade']]).concat([[2,'Teslim edildi']]).map(([d,a])=>`<button type="button"${d===2&&x.d?' class="main"':''} data-git="${d}" data-id="${esc(x.id)}">${a}</button>`).join('')}</div></div>`).join('')||`<p class="bosluk">${q.length?'Aramaya uyan kayıt yok.':['Bekleyen cihaz yok. Soldaki formu doldur, kayıt burada görünür.','Hazır olup teslim bekleyen cihaz yok.','','İade edilecek cihaz yok.'][sek]}</p>`;foTaze()}
+  $('list').innerHTML=R.slice(0,200).map(x=>`<div class="ka${duzen===x.id?' sec':''}"><button type="button" class="kaA" data-${x.d===2?'yk':'duz'}="${esc(x.id)}" title="${x.d===2?'Bu müşteriye yeni kayıt aç':'Düzenle'}"><b>${esc(x.model)}</b><span>${esc(x.ariza)}</span><small>${[`No ${x.no}`,x.ad,tarihY(x.tarih),q.length?duY(x):'',x.d===2?once(x.tarih):'',fotoL(x).length&&fotoL(x).length+'\u00a0foto'].filter(Boolean).map(esc).join(' · ')}</small>${x.d===2?'':'<small class="dz">Düzenle</small>'}${x.on?`<small class="cg">Cihazda: ${esc(x.on)}</small>`:''}${x.tn?`<small class="tn">Teknisyen: ${esc(x.tn)}</small>`:''}</button>${Number.isInteger(x.fiyat)||x.d>1?`<strong>${Number.isInteger(x.fiyat)?para(x.fiyat):''}</strong>`:`<button type="button" class="fy" data-duz="${esc(x.id)}" data-fy>Fiyat yaz</button>`}<div class="kaB">${x.d===2?`<button type="button" data-yk="${esc(x.id)}">Yeni kayıt</button>`:`<button type="button" data-bas="${esc(x.id)}">Yazdır</button>`}<button type="button" data-foto="${esc(x.id)}">Foto ve not</button>${x.d===2?'':(x.d?[[0,'Geri al']]:[[1,'Hazır'],[3,'İade']]).concat([[2,'Teslim edildi']]).map(([d,a])=>`<button type="button"${d===2&&x.d?' class="main"':''} data-git="${d}" data-id="${esc(x.id)}">${a}</button>`).join('')}</div></div>`).join('')||`<p class="bosluk">${q.length?'Aramaya uyan kayıt yok.':['Bekleyen cihaz yok. Soldaki formu doldur, kayıt burada görünür.','Hazır olup teslim bekleyen cihaz yok.','','İade edilecek cihaz yok.'][sek]}</p>`;foTaze()}
 function foTaze(){try{foCiz()}catch{}}
 function tost(y,g){$('toastY').textContent=y;geri=g||null;$('toastG').hidden=!g;$('toast').hidden=false;clearTimeout(tostZ);tostZ=setTimeout(()=>$('toast').hidden=true,g?9000:4000)}
 const hataT=e=>tost(HATA[e?.code]||'Kaydedilemedi, tekrar dene.');
@@ -318,7 +319,7 @@ function desEkle(n){if(des.includes(n))return;const s=+des.slice(-1);if(s){const
 function desCiz(){$('desC').innerHTML=desenSvg(des,160);$('desY').textContent=des?'Sıra: '+[...des].join('-'):'Noktaların üstünden çiz veya sırayla tıkla.';$('desS').hidden=!des}
 function kilitCiz(){const k=sec('kilit');$('pinK').hidden=k!=='pin';$('desK').hidden=k!=='desen';$('fSim').hidden=sec('sim')!=='var'}
 function bosalt(){duzen=null;$('form').reset();des='';desCiz();kilitCiz();$('fErr').textContent='';$('fB').textContent='Yeni kayıt';$('bVaz').hidden=$('bSil').hidden=true;gecCiz();ciz()}
-function duzAc(id){const x=D.veri[id];if(!x)return;bosalt();duzen=id;$('fAd').value=x.ad;$('fTel').value=x.tel||'';$('fModel').value=x.model;$('fAriza').value=x.ariza;$('fFiyat').value=Number.isInteger(x.fiyat)?(x.fiyat/100).toString().replace('.',','):'';
+function duzAc(id){const x=D.veri[id];if(!x)return;bosalt();duzen=id;duzIlk={...x};$('fAd').value=x.ad;$('fTel').value=x.tel||'';$('fModel').value=x.model;$('fAriza').value=x.ariza;$('fFiyat').value=Number.isInteger(x.fiyat)?(x.fiyat/100).toString().replace('.',','):'';
   isle('kilit',x.kilit||'pin');if(x.kilit==='desen')des=x.sifre;else $('fPin').value=x.sifre||'';isle('sim',x.sim?'var':'yok');$('fSim').value=x.sim||'';desCiz();kilitCiz();$('fB').textContent='No '+x.no+' düzenleniyor';$('bVaz').hidden=$('bSil').hidden=false;gecCiz();ciz();$('fAd').focus();scrollTo(0,0)}
 // ---- müşteri tanıma: aynı telefon numarası (yoksa aynı ad) tek müşteri sayılır
 const telN=t=>String(t||'').replace(/\D/g,'').replace(/^(0090|90(?=\d{10})|0)/,'');
@@ -331,11 +332,11 @@ function gecCiz(){const q=sade($('fAd').value.trim()).split(/\s+/).filter(Boolea
 function gecAl(id,cihaz){const x=D.veri[id];if(!x)return;$('fAd').value=x.ad;if(x.tel)$('fTel').value=x.tel;if(cihaz)$('fModel').value=x.model;gecCiz();$(cihaz||$('fModel').value?'fAriza':'fModel').focus()}
 let mesgul=false;
 async function kaydet(bas){if(mesgul)return;const h=(y,i)=>{$('fErr').textContent=y;$(i)?.focus()},t=i=>$(i).value.trim().replace(/\s+/g,' ');$('fErr').textContent='';
-  const ad=t('fAd'),model=t('fModel'),ariza=t('fAriza'),fiyat=paraOku($('fFiyat').value),kilit=sec('kilit'),sv=sec('sim')==='var',sim=sv?t('fSim'):'',teslim=duzen&&D.veri[duzen]?.d===2;
+  const ad=t('fAd'),model=t('fModel'),ariza=t('fAriza'),fiyat=liraOku($('fFiyat').value),kilit=sec('kilit'),sv=sec('sim')==='var',sim=sv?t('fSim'):'',teslim=duzen&&D.veri[duzen]?.d===2;
   if(!ad)return h('Müşterinin adını yaz.','fAd');if(!model)return h('Cihaz modelini yaz.','fModel');if(!ariza)return h('Arızayı yaz.','fAriza');if(Number.isNaN(fiyat))return h('Fiyat anlaşılmadı. Örnek: 1500','fFiyat');
   const sifre=kilit==='pin'?$('fPin').value.trim():kilit==='desen'?des:'';if(!teslim){if(kilit==='pin'&&!sifre)return h('Ekran şifresini yaz veya Yok seç.','fPin');if(kilit==='desen'&&sifre.length<4)return h('Desen en az 4 nokta olmalı.');if(sv&&!sim)return h('SIM kilidini yaz veya Yok seç.','fSim')}
   const o={ad,tel:t('fTel'),model,ariza,fiyat,kilit:teslim&&!sifre?'':kilit,sifre,sim};let id=duzen;mesgul=true;
-  try{if(id)await yazK(id,o);else{id=yeniId();await degis(s=>({...s,veri:{...s.veri,[id]:{...o,no:Math.max(0,...Object.values(s.veri).map(x=>x.no||0))+1,tarih:bugun(),ts:Date.now(),d:0,sil:false}}}));planla(300);navigator.storage?.persist?.().catch(()=>{});sek=0}
+  try{if(id)await yazK(id,Object.fromEntries(Object.entries(o).filter(([k,v])=>v!==(duzIlk[k]??(k==='fiyat'?null:'')))));else{id=yeniId();await degis(s=>({...s,veri:{...s.veri,[id]:{...o,no:Math.max(0,...Object.values(s.veri).map(x=>x.no||0))+1,tarih:bugun(),ts:Date.now(),d:0,sil:false}}}));planla(300);navigator.storage?.persist?.().catch(()=>{});sek=0}
     bosalt();tost(`No ${D.veri[id].no} kaydedildi`);if(bas)yazdir(D.veri[id]);$('fAd').focus()}catch(e){$('fErr').textContent=HATA[e?.code]||'Kaydedilemedi, tekrar dene.'}finally{mesgul=false}}
 
 // ---- kağıt: fiş yazıcısında sayfa, yazıcının kendi kağıdıyla aynı ve dik verilir (kısa verilince Edge onu ortaladı, enine verilince yazı yan döndü); etikette yazı kağıda sığana kadar küçülür
@@ -364,7 +365,7 @@ for(const e of document.querySelectorAll('[name=kilit],[name=sim]'))e.onchange=(
   g.onkeydown=e=>{if(/^[1-9]$/.test(e.key))desEkle(e.key);else if(e.key==='Backspace'){e.preventDefault();des=des.slice(0,-1);desCiz()}}}
 $('desS').onclick=()=>{des='';desCiz()};
 document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;const T=b.dataset;
-  if(T.d){sek=+T.d;$('ara').value='';ciz()}else if(T.duz)duzAc(T.duz);else if(T.gm)gecAl(T.gm);else if(T.gz)gecAl(T.gz,true);else if(T.yk){bosalt();gecAl(T.yk,true);scrollTo(0,0)}else if(T.bas)yazdir(D.veri[T.bas]);else if(T.foto)foAc(T.foto);else if(b.classList.contains('foS')&&foId)yazK(foId,{['f_'+b.parentNode.dataset.fo]:0}).then(foCiz,hataT);
+  if(T.d){sek=+T.d;$('ara').value='';ciz()}else if(T.duz){duzAc(T.duz);if('fy'in T)$('fFiyat').focus()}else if(T.gm)gecAl(T.gm);else if(T.gz)gecAl(T.gz,true);else if(T.yk){bosalt();gecAl(T.yk,true);scrollTo(0,0)}else if(T.bas)yazdir(D.veri[T.bas]);else if(T.foto)foAc(T.foto);else if(b.classList.contains('foS')&&foId)yazK(foId,{['f_'+b.parentNode.dataset.fo]:0}).then(foCiz,hataT);
   else if(T.git){const x=D.veri[T.id],d=+T.git,e={d:x.d||0,ia:x.ia||0,bts:x.bts||0,bt:x.bt||'',kilit:x.kilit,sifre:x.sifre,sim:x.sim};
     // teslimde telefonun şifreleri kayıttan silinir
     try{await yazK(T.id,{d,...(d===1&&!x.d?{bts:Date.now(),bt:bugun()}:{}),...(d===3?{ia:1}:d===0?{ia:0,bts:0,bt:''}:{}),...(d===2?{tt:bugun(),kilit:'',sifre:'',sim:''}:{})});tost(`No ${x.no} `+(d===2?(x.d===3?'iade':'teslim')+' edildi, şifresi silindi':['yapılacaklara döndü','hazır',,'iade listesinde'][d]),()=>yazK(T.id,e))}catch(h){hataT(h)}}
